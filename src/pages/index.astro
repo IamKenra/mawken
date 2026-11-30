@@ -1,0 +1,77 @@
+---
+import HomePage from '../components/HomePage.astro';
+
+const content = {
+  meta: {
+    title: 'Mawken - Partner Kreatif untuk Brand dan Produk Digital',
+    description: 'Mawken menyatukan strategi, desain, dan teknologi untuk membentuk website, produk digital, dan komunikasi brand yang lebih jelas.',
+    ogLocale: 'id_ID',
+  },
+  nav: {
+    ariaLabel: 'Navigasi utama',
+    sectionLabel: 'Bagian halaman',
+    languageLabel: 'Switch to English',
+    about: 'Tentang',
+    services: 'Layanan',
+    proof: 'Cara kerja',
+    contact: 'Kontak',
+  },
+  hero: {
+    title: 'A creative partner for brands, products, and digital experiences.',
+    text: 'Mawken menyatukan strategi, desain, dan teknologi untuk mengubah ide yang rumit menjadi pengalaman digital yang jelas dan mudah digunakan.',
+    cta: 'Ceritakan idemu',
+    secondaryCta: 'Lihat yang kami kerjakan',
+  },
+  about: {
+    eyebrow: 'Tentang Mawken',
+    title: 'Rupa yang kuat, sistem yang bisa dijalankan.',
+    paragraphs: [
+      'Kami membantu merapikan ide, menemukan pesan utamanya, lalu membentuk pengalaman yang terasa utuh dari layar pertama sampai tindakan berikutnya.',
+      'Strategi, desain, dan pengembangan dikerjakan dalam satu arah agar hasil akhirnya tidak berhenti sebagai konsep yang menarik.',
+    ],
+    cta: 'Mulai percakapan',
+  },
+  services: {
+    eyebrow: 'Yang kami kerjakan',
+    title: 'Tiga disiplin untuk membuat ide lebih siap dipakai.',
+    items: [
+      { title: 'Website & Product', label: '01', text: 'Website, landing page, dan antarmuka produk dengan struktur yang jelas serta fondasi yang mudah dirawat.' },
+      { title: 'Digital Campaign', label: '02', text: 'Halaman kampanye, alur konten, dan titik ukur yang membantu tim melihat respons audiens dengan lebih jelas.' },
+      { title: 'Creative Direction', label: '03', text: 'Arah visual, sistem konten, dan aset peluncuran yang menjaga brand tetap konsisten di berbagai kanal.' },
+    ],
+  },
+  proof: {
+    eyebrow: 'Cara kerja',
+    title: 'Setiap keputusan harus punya alasan.',
+    text: 'Kami memulai dari masalah yang perlu dibereskan, bukan dari daftar keluaran. Bentuk proyek mengikuti kebutuhan nyata, lalu teknologi dan visual dipilih untuk mendukungnya.',
+    itemsLabel: 'Prinsip kerja Mawken',
+    items: [
+      { title: 'Temukan inti', text: 'Pisahkan hal penting dari kebisingan sebelum menentukan bentuk solusi.' },
+      { title: 'Buat terasa utuh', text: 'Selaraskan pesan, visual, dan interaksi agar pengalaman tidak terasa terpecah.' },
+      { title: 'Siapkan untuk dipakai', text: 'Bangun keluaran yang dapat dipahami, dijalankan, dan dikembangkan oleh tim.' },
+    ],
+  },
+  contact: {
+    eyebrow: 'Mulai dari sini',
+    title: 'Punya ide yang perlu dirapikan?',
+    text: 'Ceritakan konteks, target, dan bagian yang masih terasa rumit. Kami akan mulai dari sana.',
+    cta: 'Tulis ke email prototipe',
+    note: 'Alamat email masih berupa placeholder sampai kanal kontak Mawken dikonfirmasi.',
+  },
+  visual: {
+    placeholder: 'Referensi visual sementara',
+    heroCaption: 'Ruang untuk berpikir, menyusun, dan membuat.',
+    heroAlt: 'Lounge studio terang dengan kursi dan lampu lantai berbentuk unik',
+    aboutAlt: 'Ruang rapat bercahaya dengan meja panjang dan kursi merah',
+    serviceAlt: 'Koridor studio modern dengan partisi kaca dan area duduk',
+    aboutCaption: 'Foto stok sementara, bukan ruang kerja atau tim Mawken.',
+    proofCaption: 'Akan diganti dengan dokumentasi proyek setelah aset tersedia.',
+  },
+  footer: {
+    text: 'Strategi, desain, dan teknologi dalam satu arah kerja.',
+    backToTop: 'Kembali ke atas',
+  },
+};
+---
+
+<HomePage lang="id" alternateHref="/en/" content={content} />

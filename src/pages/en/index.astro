@@ -1,0 +1,77 @@
+---
+import HomePage from '../../components/HomePage.astro';
+
+const content = {
+  meta: {
+    title: 'Mawken - Creative Partner for Brands and Digital Products',
+    description: 'Mawken brings strategy, design, and technology together to shape clearer websites, digital products, and brand communication.',
+    ogLocale: 'en_US',
+  },
+  nav: {
+    ariaLabel: 'Main navigation',
+    sectionLabel: 'Page sections',
+    languageLabel: 'Ganti ke Bahasa Indonesia',
+    about: 'About',
+    services: 'Services',
+    proof: 'Approach',
+    contact: 'Contact',
+  },
+  hero: {
+    title: 'A creative partner for brands, products, and digital experiences.',
+    text: 'Mawken brings strategy, design, and technology together to turn complex ideas into clear digital experiences people can use.',
+    cta: 'Tell us about your idea',
+    secondaryCta: 'See what we make',
+  },
+  about: {
+    eyebrow: 'About Mawken',
+    title: 'Strong expression, practical systems.',
+    paragraphs: [
+      'We help teams untangle an idea, find its clearest message, and shape an experience that feels connected from the first screen to the next action.',
+      'Strategy, design, and development move in one direction, so the final work does not stop at an attractive concept.',
+    ],
+    cta: 'Start a conversation',
+  },
+  services: {
+    eyebrow: 'What we make',
+    title: 'Three disciplines that make ideas ready to use.',
+    items: [
+      { title: 'Website & Product', label: '01', text: 'Websites, landing pages, and product interfaces with clear structure and foundations teams can maintain.' },
+      { title: 'Digital Campaign', label: '02', text: 'Campaign pages, content journeys, and measurement points that help teams read audience response.' },
+      { title: 'Creative Direction', label: '03', text: 'Visual direction, content systems, and launch assets that keep a brand coherent across channels.' },
+    ],
+  },
+  proof: {
+    eyebrow: 'How we work',
+    title: 'Every decision needs a reason.',
+    text: 'We start with the problem that needs to be resolved, not a preset list of deliverables. The project takes shape around the real need, then technology and visual choices support it.',
+    itemsLabel: 'Mawken working principles',
+    items: [
+      { title: 'Find the core', text: 'Separate what matters from the noise before choosing the shape of the solution.' },
+      { title: 'Make it coherent', text: 'Align message, visual language, and interaction so the experience never feels fragmented.' },
+      { title: 'Make it usable', text: 'Build work that teams can understand, operate, and continue developing.' },
+    ],
+  },
+  contact: {
+    eyebrow: 'Start here',
+    title: 'Have an idea that needs clarity?',
+    text: 'Share the context, the goal, and the part that still feels unresolved. We can start there.',
+    cta: 'Write to the prototype email',
+    note: 'This email address remains a placeholder until Mawken confirms its contact channel.',
+  },
+  visual: {
+    placeholder: 'Temporary visual reference',
+    heroCaption: 'Room to think, shape, and make.',
+    heroAlt: 'Bright studio lounge with chairs and sculptural floor lamps',
+    aboutAlt: 'Sunlit meeting room with a long table and red chairs',
+    serviceAlt: 'Modern studio corridor with glass partitions and a lounge area',
+    aboutCaption: 'Temporary stock image, not Mawken’s workspace or team.',
+    proofCaption: 'To be replaced with project documentation when assets are available.',
+  },
+  footer: {
+    text: 'Strategy, design, and technology moving in one direction.',
+    backToTop: 'Back to top',
+  },
+};
+---
+
+<HomePage lang="en" alternateHref="/" content={content} />

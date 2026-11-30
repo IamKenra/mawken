@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Mawken tech digital creative agency">
+  <rect width="1200" height="630" fill="#fbfcee"/>
+  <circle cx="940" cy="170" r="150" fill="#c8d69b" stroke="#343b1b" stroke-width="8"/>
+  <rect x="90" y="80" width="1020" height="470" rx="42" fill="#f6e6a5" stroke="#343b1b" stroke-width="8"/>
+  <rect x="140" y="130" width="150" height="150" rx="30" fill="#3971b8" stroke="#343b1b" stroke-width="8"/>
+  <text x="175" y="232" fill="#fbfcee" font-family="Arial, sans-serif" font-size="92" font-weight="900">M</text>
+  <text x="140" y="370" fill="#343b1b" font-family="Arial, sans-serif" font-size="108" font-weight="900">Mawken</text>
+  <text x="145" y="455" fill="#343b1b" font-family="Arial, sans-serif" font-size="44" font-weight="700">Tech, digital, and creative agency</text>
+</svg>
