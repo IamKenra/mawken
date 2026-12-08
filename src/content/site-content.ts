@@ -1,0 +1,183 @@
+export const englishContent = {
+  meta: {
+    title: 'Mawken | Brand-to-Market Studio',
+    description: 'Mawken helps founders turn ideas and products into brands ready to launch, sell, and grow.',
+    ogLocale: 'en_US',
+  },
+  nav: {
+    ariaLabel: 'Main navigation',
+    sectionLabel: 'Page sections',
+    languageLabel: 'Ganti ke Bahasa Indonesia',
+    about: 'About',
+    services: 'Services',
+    approach: 'Approach',
+    contact: 'Contact',
+  },
+  hero: {
+    title: 'A brand to market studio for ideas, products, and digital experiences.',
+    text: 'Mawken helps founders turn ideas and products into brands ready to launch, sell, and grow through strategy, identity, digital experiences, and sales systems.',
+    cta: 'Bring us your idea',
+    secondaryCta: 'See how it takes shape',
+  },
+  about: {
+    eyebrow: 'About Mawken',
+    title: 'The gap between having something and being ready to sell it.',
+    paragraphs: [
+      'A good product is only a starting point. Founders also need a clear position, a recognisable identity, and the systems that help people understand what to choose and what to do next.',
+      'Mawken works across strategy, brand, digital, and sales touchpoints so an idea can move into the market as one coherent whole.',
+    ],
+    cta: 'Start a conversation',
+  },
+  transformation: {
+    eyebrow: 'The transformation',
+    title: 'One product, shaped for the market.',
+    text: 'The work connects in sequence. Each step makes the next decision clearer, turning an unbranded product into a brand people can recognise, choose, and remember.',
+    items: [
+      { title: 'Unbranded product', label: '01', state: 'Starting point', text: 'Something real exists, but its story, audience, and reason to choose it are not clear yet.' },
+      { title: 'Strategy and direction', label: '02', state: 'Find the position', text: 'Clarify the audience, opportunity, promise, and direction that give the product a place in the market.' },
+      { title: 'Logo and identity', label: '03', state: 'Make it recognisable', text: 'Give the brand a visual and verbal identity that makes its promise easier to understand and remember.' },
+      { title: 'Packaging and touchpoints', label: '04', state: 'Make it tangible', text: 'Apply the identity to packaging and the physical moments where people meet the product.' },
+      { title: 'Marketing and campaigns', label: '05', state: 'Create attention', text: 'Build campaign ideas and launch materials that give the brand a reason to enter the conversation.' },
+      { title: 'Digital and sales systems', label: '06', state: 'Make action clear', text: 'Shape websites, commerce, point-of-sale, and other systems that help interest become action.' },
+      { title: 'Ready for market', label: '07', state: 'Move forward', text: 'Bring the pieces together as a coherent brand system ready to launch, sell, and grow.' },
+    ],
+  },
+  services: {
+    eyebrow: 'What Mawken builds',
+    title: 'Connected services for a market launch.',
+    items: [
+      { title: 'Strategy and Positioning', label: '01', text: 'Clarify the audience, opportunity, promise, and position that give an idea a stronger place in the market.' },
+      { title: 'Brand Identity', label: '02', text: 'Build the name, verbal direction, logo, and visual system that make the brand recognisable.' },
+      { title: 'Packaging and Touchpoints', label: '03', text: 'Carry the brand into packaging, point-of-sale, and the physical moments that shape choice.' },
+      { title: 'Marketing and Campaigns', label: '04', text: 'Create launch ideas, campaign materials, and content systems that help the brand enter the conversation.' },
+      { title: 'Websites and Digital Experiences', label: '05', text: 'Design and build websites, commerce experiences, and digital products that turn attention into action.' },
+      { title: 'Sales and Operational Systems', label: '06', text: 'Make the practical side of selling clearer through sales tools, content structures, and supporting systems.' },
+    ],
+  },
+  approach: {
+    eyebrow: 'How we move ideas forward',
+    title: 'Progress with a reason behind it.',
+    text: 'The process stays flexible around the real problem, but every project needs enough structure to move from uncertainty to useful action.',
+    itemsLabel: 'Mawken approach',
+    items: [
+      { title: 'Clarify', text: 'Understand what exists, what is missing, and what the market needs to hear.' },
+      { title: 'Build', text: 'Turn the direction into a connected brand, experience, and set of usable tools.' },
+      { title: 'Launch', text: 'Put the work into the world with the materials and systems needed to make the first move.' },
+      { title: 'Evolve', text: 'Learn from use and response, then improve what helps the brand move forward.' },
+    ],
+  },
+  outcome: {
+    eyebrow: 'The outcome',
+    title: 'Ready for market means more than looking finished.',
+    text: 'It means the idea has a position, the brand has a recognisable expression, and the systems around it help people choose, buy, and come back.',
+    cta: 'Talk through your next step',
+  },
+  contact: {
+    eyebrow: 'Start here',
+    title: 'Bring us what you have. We will help shape what it can become.',
+    text: 'Share the idea, product, or challenge in front of you. We can start with what is already real and find the next useful move.',
+    cta: 'Write to Mawken',
+    note: 'hello@mawken.com remains a placeholder until Mawken confirms its contact channel.',
+  },
+  visual: {
+    aboutAlt: 'Sunlit meeting room with a long table and red chairs',
+    serviceAlt: 'Modern studio corridor with glass partitions and a lounge area',
+    aboutCaption: 'Temporary stock image, not Mawken’s workspace or team.',
+  },
+  footer: {
+    text: 'Strategy, identity, and systems moving in one direction.',
+    backToTop: 'Back to top',
+  },
+};
+
+export const indonesianContent = {
+  meta: {
+    title: 'Mawken | Studio Brand-to-Market',
+    description: 'Mawken membantu founder mengubah ide dan produk menjadi brand yang siap diluncurkan, dijual, dan dikembangkan.',
+    ogLocale: 'id_ID',
+  },
+  nav: {
+    ariaLabel: 'Navigasi utama',
+    sectionLabel: 'Bagian halaman',
+    languageLabel: 'Switch to English',
+    about: 'Tentang',
+    services: 'Layanan',
+    approach: 'Pendekatan',
+    contact: 'Kontak',
+  },
+  hero: {
+    title: 'Studio brand to market untuk ide, produk, dan pengalaman digital.',
+    text: 'Mawken membantu founder mengubah ide dan produk menjadi brand yang siap diluncurkan, dijual, dan dikembangkan melalui strategi, identitas, pengalaman digital, dan sistem penjualan.',
+    cta: 'Ceritakan idemu',
+    secondaryCta: 'Lihat prosesnya',
+  },
+  about: {
+    eyebrow: 'Tentang Mawken',
+    title: 'Jarak antara punya sesuatu dan siap menjualnya.',
+    paragraphs: [
+      'Produk yang baik baru merupakan awal. Founder juga membutuhkan posisi yang jelas, identitas yang mudah dikenali, dan sistem yang membantu orang memahami apa yang ditawarkan serta tindakan berikutnya.',
+      'Mawken bekerja di antara strategi, brand, digital, dan titik penjualan agar ide dapat masuk pasar sebagai satu kesatuan yang utuh.',
+    ],
+    cta: 'Mulai percakapan',
+  },
+  transformation: {
+    eyebrow: 'Transformasi',
+    title: 'Satu produk, dibentuk untuk pasar.',
+    text: 'Setiap tahap saling terhubung. Satu keputusan membuat keputusan berikutnya lebih jelas, hingga produk tanpa brand menjadi brand yang dapat dikenali, dipilih, dan diingat.',
+    items: [
+      { title: 'Produk tanpa brand', label: '01', state: 'Titik awal', text: 'Sesuatu yang nyata sudah ada, tetapi cerita, audiens, dan alasan untuk memilihnya belum jelas.' },
+      { title: 'Strategi dan arah', label: '02', state: 'Temukan posisi', text: 'Perjelas audiens, peluang, janji, dan arah yang memberi produk tempat di pasar.' },
+      { title: 'Logo dan identitas', label: '03', state: 'Buat mudah dikenali', text: 'Bentuk identitas visual dan verbal yang membuat janji brand lebih mudah dipahami dan diingat.' },
+      { title: 'Kemasan dan touchpoint', label: '04', state: 'Buat terasa nyata', text: 'Terapkan identitas pada kemasan dan momen fisik ketika orang bertemu dengan produk.' },
+      { title: 'Marketing dan campaign', label: '05', state: 'Bangun perhatian', text: 'Buat ide campaign dan aset peluncuran yang memberi brand alasan untuk masuk ke percakapan.' },
+      { title: 'Sistem digital dan penjualan', label: '06', state: 'Perjelas tindakan', text: 'Bentuk website, commerce, point-of-sale, dan sistem lain yang mengubah ketertarikan menjadi tindakan.' },
+      { title: 'Siap masuk pasar', label: '07', state: 'Melangkah maju', text: 'Satukan semua bagian menjadi sistem brand yang koheren dan siap diluncurkan, dijual, dan dikembangkan.' },
+    ],
+  },
+  services: {
+    eyebrow: 'Yang Mawken bangun',
+    title: 'Layanan yang terhubung untuk peluncuran ke pasar.',
+    items: [
+      { title: 'Strategi dan Positioning', label: '01', text: 'Perjelas audiens, peluang, janji, dan posisi yang memberi ide tempat lebih kuat di pasar.' },
+      { title: 'Brand Identity', label: '02', text: 'Bangun nama, arah verbal, logo, dan sistem visual yang membuat brand mudah dikenali.' },
+      { title: 'Packaging dan Touchpoint', label: '03', text: 'Bawa brand ke packaging, point-of-sale, dan momen fisik yang memengaruhi pilihan.' },
+      { title: 'Marketing dan Campaign', label: '04', text: 'Buat ide peluncuran, aset campaign, dan sistem konten yang membantu brand masuk ke percakapan.' },
+      { title: 'Website dan Pengalaman Digital', label: '05', text: 'Rancang dan bangun website, commerce experience, dan produk digital yang mengubah perhatian menjadi tindakan.' },
+      { title: 'Sistem Penjualan dan Operasional', label: '06', text: 'Perjelas proses penjualan melalui sales tools, struktur konten, dan sistem pendukung.' },
+    ],
+  },
+  approach: {
+    eyebrow: 'Cara kami menggerakkan ide',
+    title: 'Bergerak dengan alasan yang jelas.',
+    text: 'Proses tetap fleksibel mengikuti masalah nyata, tetapi setiap proyek membutuhkan struktur untuk bergerak dari ketidakpastian menuju tindakan yang berguna.',
+    itemsLabel: 'Pendekatan Mawken',
+    items: [
+      { title: 'Clarify', text: 'Pahami apa yang sudah ada, apa yang kurang, dan apa yang perlu didengar pasar.' },
+      { title: 'Build', text: 'Ubah arah tersebut menjadi brand, experience, dan alat yang saling terhubung serta bisa digunakan.' },
+      { title: 'Launch', text: 'Bawa hasilnya ke pasar dengan material dan sistem yang dibutuhkan untuk langkah pertama.' },
+      { title: 'Evolve', text: 'Pelajari penggunaan dan respons, lalu perbaiki bagian yang membantu brand bergerak maju.' },
+    ],
+  },
+  outcome: {
+    eyebrow: 'Hasilnya',
+    title: 'Siap masuk pasar berarti lebih dari sekadar terlihat selesai.',
+    text: 'Artinya ide memiliki posisi, brand memiliki ekspresi yang mudah dikenali, dan sistem di sekitarnya membantu orang memilih, membeli, dan kembali.',
+    cta: 'Bicarakan langkah berikutnya',
+  },
+  contact: {
+    eyebrow: 'Mulai dari sini',
+    title: 'Bawa apa yang sudah kamu punya. Kami bantu membentuk kemungkinan berikutnya.',
+    text: 'Ceritakan ide, produk, atau tantangan yang sedang dihadapi. Kita bisa mulai dari sesuatu yang sudah nyata dan menemukan langkah berikutnya.',
+    cta: 'Tulis ke Mawken',
+    note: 'hello@mawken.com masih berupa placeholder sampai kanal kontak Mawken dikonfirmasi.',
+  },
+  visual: {
+    aboutAlt: 'Ruang rapat bercahaya dengan meja panjang dan kursi merah',
+    serviceAlt: 'Koridor studio modern dengan partisi kaca dan area duduk',
+    aboutCaption: 'Foto stok sementara, bukan ruang kerja atau tim Mawken.',
+  },
+  footer: {
+    text: 'Strategi, identitas, dan sistem dalam satu arah kerja.',
+    backToTop: 'Kembali ke atas',
+  },
+};

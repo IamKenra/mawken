@@ -4,12 +4,13 @@ import '../styles/global.css';
 const {
   title = 'Mawken - Tech, Digital, and Creative Agency',
   description = 'Mawken helps brands build useful digital products, sharper campaigns, and creative systems that earn trust faster.',
-  lang = 'id',
-  ogLocale = 'id_ID',
+  lang = 'en',
+  ogLocale = 'en_US',
   alternates = [],
+  canonicalHref = Astro.url.pathname,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = new URL(canonicalHref, Astro.site).toString();
 const ogImage = new URL('/og-image.svg', Astro.site).toString();
 const organizationSchema = {
   '@context': 'https://schema.org',

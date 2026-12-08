@@ -11,10 +11,11 @@
 ## Stack
 
 - Astro static output.
-- Plain Astro/CSS.
+- Plain Astro with Tailwind CSS v4 utilities and a small custom CSS layer.
 - Motion package installed for lightweight interaction.
-- No styling framework.
+- Tailwind is integrated through `@tailwindcss/vite`; custom CSS remains for JavaScript state, intro transitions, decorative geometry, and parallax.
 - No React runtime.
+- Planned story refactor uses semantic Astro HTML/CSS plus a possible vanilla Three.js visual layer; React Three Fiber is not currently justified.
 
 ## Commands
 
@@ -25,38 +26,42 @@
 
 ## Source Files
 
-- `design.md` - design spec and Figma-derived dimensions.
+- `_note/design.md` - design spec and Figma-derived dimensions.
 - `AGENTS.md` - repo guidance and verified commands.
 - `src/layouts/BaseLayout.astro` - SEO layout and metadata.
 - `src/components/HomePage.astro` - shared bilingual page component.
 - `src/scripts/home.js` - Motion entrances, parallax, navbar border state, and threshold-triggered Hero–About overlay.
-- `src/pages/index.astro` - Indonesian route.
-- `src/pages/en/index.astro` - English route.
-- `src/styles/global.css` - design system and responsive styling.
+- `src/pages/index.astro` - English default route.
+- `src/pages/en/index.astro` - English compatibility route.
+- `src/pages/id/index.astro` - Indonesian route.
+- `src/styles/global.css` - Tailwind import, Mawken theme tokens, custom state/animation CSS, and responsive styling.
 - `src/assets/logo_blue.png` - single permanent navbar logo; blue at the top and filtered white inside the scrolled blue dock.
 - `src/assets/logo_white.png` - retained legacy logo variant; not rendered by the current homepage.
 - `src/assets/editorial/` - three local Unsplash placeholder images used for layout exploration.
-- `IMAGE_CREDITS.md` - source IDs, provisional credits, license link, and replacement warning for placeholder photography.
-- `VERIFICATION.md` - step-4 build/browser checks, click-through evidence, scope limits, and existing findings.
+- `_note/IMAGE_CREDITS.md` - source IDs, provisional credits, license link, and replacement warning for placeholder photography.
+- `_note/VERIFICATION.md` - build/browser checks, interaction evidence, and verification limits.
+- `src/content/site-content.ts` - shared English-default and Indonesian narrative content.
 
 ## SEO Status
 
-- `lang` set per route: `id` for `/`, `en` for `/en/`.
+- `lang` set per route: `en` for `/` and `/en/`, `id` for `/id/`.
 - Canonical URLs generated from `Astro.site`.
 - Current site URL: `https://mawken.com`.
 - Open Graph and Twitter Card metadata implemented.
 - `og:locale` set per route.
-- `hreflang` alternates include `id`, `en`, and `x-default`.
+- `hreflang` alternates include `id` at `/id/`, `en` at `/`, and `x-default` at `/`.
 - JSON-LD `Organization` implemented.
 - `public/robots.txt` exists.
-- `public/sitemap.xml` includes `/` and `/en/`.
+- `public/sitemap.xml` includes canonical routes `/` and `/id/`; `/en/` is a compatibility route.
 - Placeholder contact email: `hello@mawken.com`.
 - Placeholder OG image: `public/og-image.svg`.
 
 ## Design Decisions
 
-- Visual style: playful 1960s retro.
+- Current implemented visual style: playful 1960s retro.
+- Planned narrative direction: one continuous transformation story from idea/product to market-ready brand, with premium stylized product storytelling evaluated through a greybox before production work.
 - Avoid generic SaaS gradients, glassmorphism, dense corporate layouts, childish cartoon treatment.
+- Handoff direction is a meaningful visual change from the current retro/editorial implementation; do not treat it as approved production art direction until greybox review.
 - Palette:
   - Canvas: `#fbfcee`.
   - Ink: `#343b1b`.
@@ -79,7 +84,7 @@
 
 ## Language Toggle
 
-- Toggle links between `/` and `/en/`.
+- Toggle links between `/` and `/id/`; `/en/` also links to `/id/`.
 - Toggle is an anchor, so it works without JavaScript.
 - Toggle has click animation before navigation when motion is allowed.
 - Toggle background: `#f7ebaf`.
@@ -117,13 +122,29 @@
 - Intro CSS transitions do not use permanent `will-change` hints.
 - Below-hero sections use native CSS `content-visibility: auto` with `contain-intrinsic-size`.
 
+## Planned Story Refactor
+
+- English is now default at `/`; `/en/` remains an English compatibility route with the same canonical URL.
+- Indonesian lives at `/id/`; the language toggle links `/` and `/id/`.
+- Preserve navigation: `About — Services — Approach — Contact — ID/EN`.
+- Do not add `Start a Project`; existing `Contact` remains the action entry point.
+- Proposed narrative order: Hero / Promise, About / Gap, Transformation Story, Services, Approach, Market-ready Outcome, Contact, Footer.
+- Transformation chapters: Unbranded Product, Strategy and Direction, Logo and Identity, Packaging, Marketing, Website and Sales Systems, Ready for Market.
+- Keep copy, navigation, service content, approach, digital mockups, and contact content in semantic DOM. Use Three.js only for product objects and selected depth layers.
+- Drive scene and DOM chapter state from one normalized progress value (`0–1`). Keep timeline ranges provisional until greybox validation.
+- Add reduced-motion, WebGL failure, and static-state fallbacks from the start.
+- Track remaining work in `backlog.md`; semantic structure and initial bilingual copy are implemented, but greybox and Three.js runtime have not started.
+
 ## Hero Headline
 
-- Both `/` and `/en/` use the English headline: “A creative partner for brands, products, and digital experiences.”
-- Headline font size reduced by 25% on desktop and mobile, including inherited Creative/Digital highlight text. Desktop: `clamp(2.25rem, 4.8vw, 4.65rem)`; at or below `820px`: `clamp(1.9875rem, 9vw, 3.6rem)`. Supporting copy unchanged.
-- `Creative` is highlighted with Comfortaa, animated butter fill, solid outline, offset shadow, and a small star ornament.
-- `Digital` is highlighted with hosted Google Font `Pixelify Sans`, animated primary fill, cream text, pixel-like corner squares, and offset shadow.
-- Hero uses a `100svh` grid with symmetric viewport-relative padding rather than large top padding. It is text-only: centered headline, supporting copy, and actions, with no brand logo or replacement visual.
+- Hero design remains the original highlighted treatment, but positioning copy now uses Brand to Market Studio language on `/`, `/en/`, and `/id/`.
+- English Hero headline: “A brand to market studio for ideas, products, and digital experiences.”
+- Indonesian Hero headline: “Studio brand to market untuk ide, produk, dan pengalaman digital.”
+- Supporting copy and CTA are localized by route.
+- Hero headline uses `max-width: 18ch` to balance the longer positioning phrase with the rest of the copy. Desktop and mobile type sizes remain `clamp(2.25rem, 4.8vw, 4.65rem)` and `clamp(1.9875rem, 9vw, 3.6rem)` respectively.
+- `brand to market` is highlighted with Comfortaa, animated butter fill, solid outline, offset shadow, and three star ornaments because it carries Mawken's primary positioning. Its box uses balanced horizontal padding and `1` line-height so the text has breathing room inside the outline at desktop and mobile sizes.
+- `Digital` is highlighted with hosted Google Font `Pixelify Sans`, animated primary fill, cream text, two outer pixel boxes, and offset shadow because it names a supporting capability. The two outer boxes orbit its highlight with smooth easing; no inner bouncing box remains, and reduced motion leaves the outer boxes static.
+- Hero uses a `100svh` grid with symmetric viewport-relative padding rather than large top padding. It is text-only: centered original headline, supporting copy, and actions, with no brand logo or replacement visual.
 - Hero eyebrow/tag removed from rendered hero.
 - Previous `.arch-card`, `.sunburst`, `.badge`, and `MAKE WORK CLICK` copy were removed.
 - Hosted font link and preconnects live in `src/layouts/BaseLayout.astro`.
@@ -131,13 +152,15 @@
 
 ## Editorial Layout and Copy
 
-- Indonesian and English copy revised around one clear proposition: strategy, design, and technology move together.
+- Initial Indonesian and English narrative copy now positions Mawken as a Brand-to-Market Studio without implying almond milk or F&B specialization.
+- Current visual implementation remains playful 1960s retro while transformation-story layout is evaluated.
+- Final About, Services, Approach, Contact, and product-example copy remain open and require a dedicated narrative pass.
 - Generic capability-proof placeholder replaced by three honest working principles.
 - Services changed from a uniform three-card grid to varied editorial rows.
 - Hero, About, and Services use three local Unsplash placeholder images with clear on-page or repository disclosure.
 - Placeholder images do not represent Mawken's office, team, clients, or project work.
 - Astro generates responsive WebP variants; hero image is eager and high priority, lower images are lazy.
-- Unsplash page/API access was blocked during implementation; photographer credits in `IMAGE_CREDITS.md` remain provisional and require browser confirmation before production.
+- Unsplash page/API access was blocked during implementation; photographer credits in `_note/IMAGE_CREDITS.md` remain provisional and require browser confirmation before production.
 
 ## Completed
 
@@ -159,7 +182,7 @@
 - Headless Chrome verified navbar top/scroll/back-to-top border colors on `/` and `/en/` at widths `1440`, `820`, `390`, and `320px`: no navbar dimension changes or horizontal overflow; shadow unchanged; keyboard focus visible. Reduced-motion scroll state also verified; no uncaught JavaScript exceptions during these checks. This verification covered navbar border behavior, not a full interaction audit.
 
 - Hero–About trigger revision verified with `node --test tests/*.test.mjs` (2 passing tests) and `npm run build` (exit code 0).
-- Focused headless Chrome checks on `/` and `/en/` at `1440×900`, `820×900`, and `390×844`: transition completes after scrolling stops, Hero opacity/transform unchanged, reverse works, About link opens and focuses the card, no horizontal overflow. At `320×740`, tall Hero correctly uses document flow. Direct `/en/#about`, runtime reduced-motion change, and short viewport fallback also passed; no uncaught JavaScript exceptions. Additional full-page click-through verification recorded below and in `VERIFICATION.md`.
+- Focused headless Chrome checks on `/` and `/en/` at `1440×900`, `820×900`, and `390×844`: transition completes after scrolling stops, Hero opacity/transform unchanged, reverse works, About link opens and focuses the card, no horizontal overflow. At `320×740`, tall Hero correctly uses document flow. Direct `/en/#about`, runtime reduced-motion change, and short viewport fallback also passed; no uncaught JavaScript exceptions. Additional full-page click-through verification recorded below and in `_note/VERIFICATION.md`.
 
 - Step 4 verification: `node --test tests/*.test.mjs` passed 2 tests; `npm run build` exited 0. Static preview tested with headless Chrome 156: 60/60 main checks passed across both routes and six desktop/mobile viewport sizes. Extra width samples, pointer click-through of all page links, Tab/Enter/Shift+Tab, direct About URL/history, reduced motion, resize, no-JavaScript fallback, restored-scroll navbar state, and half-size layout viewport also checked.
 - Navbar/Hero/intro revision verified on static output in headless Chrome 156 for both routes at `1440×900`, `820×900`, `390×844`, and `320×740`. Card transparency/restoration, fixed overlay geometry, Hero image reveal, two-phase 50% transition, automatic completion, 40% reverse, anchors/focus, reduced motion, minimum `44×44px` navbar targets, and no horizontal overflow passed.
@@ -169,26 +192,43 @@
 - Permanent-navbar logo rework verified against static output in Chrome 156 on both routes at `1440×900`, `1024×768`, `820×900`, `560×800`, `390×844`, and `320×740`. Exactly one `logo_blue.png` stays in the navbar: blue over the transparent top state, white inside the Primary-blue scrolled dock. Hero is text-only. Top/scrolled/top states, responsive width, keyboard focus, reduced motion, About anchor regression, `44px` targets, and overflow passed with no exceptions or `console.error`. Repository tests: 4/4; build passed with 0 errors, 0 warnings, and one existing Astro hint.
 - Top-state logo enlargement verified on the same 12 route/viewport combinations: width `102px`, desktop/mobile left padding `24/16px`, scrolled reset to `68px` width and `0px` padding, with no navbar or page overflow.
 - HD/clipping follow-up verified the generated `306×204` source at device scale 2 on both routes at `1440×900`, `390×844`, and `320×740`. Top logo rendered fully at `102×68px`; scrolled logo stayed inside the 70px card at `68×45.3px`. No JavaScript exceptions or horizontal overflow occurred.
+- 2026-12-07: Initial narrative rework built successfully with English default `/`, English compatibility `/en/`, Indonesian `/id/`, transformation chapters, and `#approach` stages. Browser review and final greybox validation remain pending.
+- Hero highlight maps `brand-to-market` to the former Creative treatment. The longer phrase stays on one line; at `560px` and below its font size is `0.9em`. Headline width increases to `18ch` to keep box and surrounding text proportional.
 
 ## Known Verification Limits
 
-- Build succeeds with one existing Astro hint for the JSON-LD script in `BaseLayout.astro`; there are no build errors or warnings.
-- Physical devices, Safari/Firefox, screen-reader use, native browser zoom, and real email delivery have not been verified. See `VERIFICATION.md`.
+- Build succeeds after Tailwind migration with no build errors or warnings; `git diff --check` passes.
+- Tailwind migration covers primary layout, spacing, typography, colors, borders, radius, shadows, and responsive utilities in `HomePage.astro`. Custom CSS remains for JavaScript state, Motion, intro overlay, highlight geometry, image treatment, and content visibility.
+- Physical devices, Safari/Firefox, screen-reader use, native browser zoom, and real email delivery have not been verified. See `_note/VERIFICATION.md`.
 
 ## Open Decisions
 
+- Narrative refactor structure and bilingual copy are implemented as an initial DOM rework; greybox visual review is pending.
+- English is default at `/`; `/en/` is retained for compatibility; Indonesian moved to `/id/`.
+- Resolve current playful-retro direction versus handoff premium-stylized product direction.
+- Confirm vanilla Three.js only after greybox; do not add React Three Fiber without a concrete requirement.
+- Final chapter ranges, scroll duration, hold periods, and mobile fallback remain provisional.
 - Final production domain needs confirmation; current config uses `https://mawken.com`.
 - Final contact method undecided: email, WhatsApp, booking link, or form.
 - Logo variants and exact logo usage need confirmation.
 - Font files, licenses, and internal family names need confirmation.
 - Final Mawken photos and project assets need confirmation; current Unsplash files are temporary.
-- Provisional photographer credits in `IMAGE_CREDITS.md` need browser confirmation before production.
+- Provisional photographer credits in `_note/IMAGE_CREDITS.md` need browser confirmation before production.
 - Selected work content still needs real projects or data.
 - Parallax visual intensity and new editorial layout need approval after browser review.
+
+## Skill Routing
+
+- Revised descriptions for 13 discovered Pi skills on 2026-11-07. Descriptions now state primary use, activation context, strengths, and boundaries to reduce routing overlap without deleting capabilities.
+- Updated skill files: `/Users/iam/.agents/skills/banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`, `ui-ux-pro-max`; `/Users/iam/.pi/agent/skills/academic-paper`, `academic-paper-reviewer`, `academic-pipeline`, `evaluator-skripsi`, `graphify`, `research-ops`.
+- `antislop*` skills were not discovered in configured skill directories and were not changed.
+- Frontmatter validation passed for all 13 discovered `SKILL.md` files.
+- Updated `/Users/iam/.pi/agent/extensions/plan-mode`: plan review messages no longer enqueue follow-up agent turns, preventing repeated plan drafts and stuck `working` state. Execution requests still require separate interactive readiness confirmation; punctuation such as `execute!` is recognized. Plan-mode utility tests passed 57 assertions and TypeScript reported no errors after this fix.
 
 ## Update Rules
 
 - Update this file after meaningful design, architecture, SEO, or interaction changes.
+- Update `backlog.md` when narrative, greybox, Three.js, fallback, accessibility, or verification work changes status.
 - Keep entries factual and verified.
 - Move finished backlog items into `Completed`.
 - Record build result after non-trivial code changes.

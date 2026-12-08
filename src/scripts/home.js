@@ -52,8 +52,7 @@ if (reduceMotion) {
   animate('[data-motion="hero-item"]', { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] }, { duration: 0.55, delay: stagger(0.1), ease: 'easeOut' });
   animate('.hero-highlight-fill', { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.5, delay: stagger(0.14, { startDelay: 0.24 }), ease: [0.22, 1, 0.36, 1] });
   animate('[data-motion="hero-star"]', { opacity: [0, 1], transform: ['scale(0) rotate(-36deg)', 'scale(1) rotate(0deg)'] }, { duration: 0.32, delay: 0.58, ease: 'easeOut' });
-  animate('[data-motion="hero-pixel"]', { opacity: [0, 1], transform: ['scale(0)', 'scale(1)'] }, { duration: 0.24, delay: stagger(0.09, { startDelay: 0.62 }), ease: 'easeOut' });
-  animate('[data-motion="hero-visual"]', { opacity: [0, 1] }, { duration: 0.55, delay: 0.36, ease: 'easeOut' });
+  animate('[data-motion="hero-digital-orbit"]', { opacity: [0, 1], transform: ['scale(0)', 'scale(1)'] }, { duration: 0.24, delay: stagger(0.09, { startDelay: 0.62 }), ease: 'easeOut' });
 
   setupParallax();
 
@@ -62,7 +61,8 @@ if (reduceMotion) {
   revealOnce('[data-motion="footer"]', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0)'] });
 
   let serviceCardsShown = false;
-  let proofNotesShown = false;
+  let transformationStepsShown = false;
+  let approachNotesShown = false;
 
   inView('[data-motion="service-card"]', () => {
     if (serviceCardsShown) return;
@@ -70,10 +70,16 @@ if (reduceMotion) {
     animate('[data-motion="service-card"]', { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0)'] }, { duration: 0.5, delay: stagger(0.08), ease: 'easeOut' });
   }, { margin: '0px 0px -10% 0px' });
 
-  inView('[data-motion="proof-note"]', () => {
-    if (proofNotesShown) return;
-    proofNotesShown = true;
-    animate('[data-motion="proof-note"]', { opacity: [0, 1], transform: ['translateX(-18px)', 'translateX(0)'] }, { duration: 0.45, delay: stagger(0.07), ease: 'easeOut' });
+  inView('[data-motion="transformation-step"]', () => {
+    if (transformationStepsShown) return;
+    transformationStepsShown = true;
+    animate('[data-motion="transformation-step"]', { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0)'] }, { duration: 0.5, delay: stagger(0.07), ease: 'easeOut' });
+  }, { margin: '0px 0px -10% 0px' });
+
+  inView('[data-motion="approach-note"]', () => {
+    if (approachNotesShown) return;
+    approachNotesShown = true;
+    animate('[data-motion="approach-note"]', { opacity: [0, 1], transform: ['translateX(-18px)', 'translateX(0)'] }, { duration: 0.45, delay: stagger(0.07), ease: 'easeOut' });
   }, { margin: '0px 0px -10% 0px' });
 }
 

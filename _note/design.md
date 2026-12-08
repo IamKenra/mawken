@@ -9,17 +9,25 @@
 
 ## Direction
 
-- Visual style: playful 1960s retro
+- Current implemented visual style: playful 1960s retro
+- Planned narrative direction: continuous transformation story from idea/product to market-ready brand
+- Premium stylized product storytelling is a greybox direction, not yet approved production art direction
 - Feel: friendly, distinctive, capable, creative, and professional
 - Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 - Avoid generic SaaS gradients, glassmorphism, dense corporate layouts, and childish cartoon treatment
 
 ## Page Structure
 
-- Single-page website with anchored navigation
-- Core sections: header, hero, about, services, selected work or capability proof, contact CTA, footer
-- Omit sections that do not have useful real content
+- Single-page bilingual website with anchored navigation; English is default at `/`, English compatibility route remains `/en/`, Indonesian is at `/id/`
+- Navigation remains: `About — Services — Approach — Contact — ID/EN`
+- Do not add a `Start a Project` navigation button; `Contact` remains the action entry point
+- Narrative order: Hero / Promise, About / Gap, Transformation Story, Services, Approach, Market-ready Outcome, Contact, Footer
+- Approach is a real `#approach` section with `Clarify`, `Build`, `Launch`, and `Evolve` stages, not the former `proof` section
+- Transformation chapters: Unbranded Product, Strategy and Direction, Logo and Identity, Packaging, Marketing, Website and Sales Systems, Ready for Market
+- The story should feel continuous while keeping existing navigation anchors usable
+- Omit chapters that do not have useful, honest content
 - Contact method is still undecided
+- Chapter ranges, scroll duration, hold periods, product-example framing, and final copy remain provisional until greybox review
 
 ## Color Palette
 
@@ -86,7 +94,7 @@ Recommended hybrid treatment:
 - Duotone treatment: reserve for background accents or dividers.
 - Keep original full-color photos when showing creative work where color accuracy matters.
 - Current editorial workspace photos are temporary Unsplash references, not Mawken's office, team, clients, or project work.
-- Keep source IDs and credit notes in `IMAGE_CREDITS.md`; reconfirm photographer metadata before production launch.
+- Keep source IDs and credit notes in `_note/IMAGE_CREDITS.md`; reconfirm photographer metadata before production launch.
 
 ## Components
 
@@ -111,17 +119,29 @@ Recommended hybrid treatment:
 ### Hero
 
 - Direct value proposition for Mawken.
-- Current hero headline: “A creative partner for brands, products, and digital experiences.” on both language routes.
-- Hero headline size reduced by 25% across desktop and mobile, including inherited highlight text: desktop `clamp(2.25rem, 4.8vw, 4.65rem)`, mobile at or below `820px` `clamp(1.9875rem, 9vw, 3.6rem)`. Supporting text sizes unchanged.
-- Hero highlights `Creative` with Comfortaa and butter block styling, and `Digital` with Pixelify Sans and primary block styling.
-- Hero is text-only: centered headline, supporting copy, and actions. No brand logo or replacement visual is rendered in this section.
+- Original Hero visual treatment remains: highlighted positioning phrase, star ornament, pixel ornaments, centered text, and existing motion.
+- Positioning copy now identifies Mawken as a Brand to Market Studio.
+- English headline: “A brand to market studio for ideas, products, and digital experiences.”
+- Indonesian headline: “Studio brand to market untuk ide, produk, dan pengalaman digital.”
+- Hero remains text-only. Keep the unbranded product in the transformation story after greybox validation, not as an unapproved Hero visual.
+- Hero headline width is `18ch` for the longer positioning phrase. Font sizes remain desktop `clamp(2.25rem, 4.8vw, 4.65rem)` and mobile at or below `820px` `clamp(1.9875rem, 9vw, 3.6rem)`; the brand highlight uses `0.9em` at `560px` and below. Supporting text sizes unchanged.
+- Hero highlights `brand to market` with Comfortaa and butter block styling because it is the primary positioning phrase. Its increased horizontal padding and `1` line-height separate the letterforms from its outline without changing the headline size. `Digital` keeps Pixelify Sans and primary block styling as a supporting capability; two outer pixel boxes orbit the highlight with smooth easing, while no inner bouncing box is rendered.
+- Current Hero is text-only: centered headline, supporting copy, and actions. No production 3D visual is rendered yet.
 - The single eager, high-priority brand image and accessible home link live permanently in the navbar.
 - Short supporting copy.
 - Primary CTA placeholder until contact method is finalized.
 
+### Transformation Story
+
+- Present one illustrative product moving from unbranded product to market-ready brand.
+- Almond milk is an illustrative example, not Mawken's market specialization.
+- Connect each visual transformation to a real Mawken service or outcome.
+- Keep the product example neutral enough that Mawken does not appear to be an F&B-only studio.
+
 ### Services
 
-- Present Mawken as tech, digital, and creative agency.
+- Present Mawken as a brand-to-market studio serving tech, digital, and creative needs.
+- Explain services as connected parts of a market launch, not isolated agency departments.
 - Service descriptions should focus on client outcomes, not internal process jargon.
 - Use a varied editorial list instead of a uniform three-card grid.
 - First service carries a supporting workspace image; later services use narrower, offset compositions.
@@ -140,7 +160,13 @@ Recommended hybrid treatment:
 
 ## Interaction
 
-- Motion should be small, fast, and purposeful.
+- Planned story motion should be meaningful and explain how Mawken adds business and brand value.
+- Motion should remain small, fast, and purposeful outside the main transformation sequence.
+- Use one normalized progress value (`0–1`) to synchronize scene, chapter, copy, and background states.
+- Use semantic HTML/CSS for text and interface layers; use Three.js only for the product scene and selected depth objects.
+- Prototype with vanilla Three.js only after the greybox proves the story. React Three Fiber is not currently justified because project has no React runtime.
+- Add static WebGL-failure and reduced-motion states from the start.
+- Do not hijack normal wheel, touch, keyboard, or anchor scrolling.
 - Prefer hover/focus changes using color, outline, offset shadow, and slight transform.
 - Respect `prefers-reduced-motion`.
 - Avoid scroll-jacking, mandatory carousels, and auto-playing distracting effects.
@@ -157,6 +183,8 @@ Recommended hybrid treatment:
 ## Responsive Rules
 
 - Mobile-first implementation.
+- Mobile may use lower scene quality, fewer supporting objects, and a shorter or static transformation fallback after measurement.
+- The story must remain understandable without WebGL and without motion.
 - Touch targets at least `44px`.
 - Headings must wrap cleanly on narrow screens.
 - Images must not cause horizontal scrolling.
@@ -173,6 +201,7 @@ Recommended hybrid treatment:
 
 ## Assets To Confirm
 
+- Final visual direction: current retro/editorial system versus premium stylized product storytelling.
 - Logo files and variants.
 - Font files, formats, licenses, internal family names, and weights.
 - Photo dimensions, usage rights, and best crop choices.
