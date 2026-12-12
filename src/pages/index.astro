@@ -4,9 +4,8 @@ import { englishContent } from '../content/site-content';
 
 const alternates = [
   { lang: 'en', href: new URL('/', Astro.site).toString() },
-  { lang: 'id', href: new URL('/id/', Astro.site).toString() },
   { lang: 'x-default', href: new URL('/', Astro.site).toString() },
 ];
 ---
 
-<HomePage lang="en" alternateHref="/id/" content={englishContent} alternates={alternates} />
+<HomePage lang="en" content={englishContent} alternates={alternates} />

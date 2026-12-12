@@ -3,7 +3,6 @@ import { inView, scroll, stagger } from 'motion';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = window.matchMedia('(max-width: 820px)');
-const toggle = document.querySelector('[data-language-toggle]');
 const seen = new WeakSet();
 const navbar = document.querySelector('.navbar');
 
@@ -34,17 +33,6 @@ function setupParallax() {
   });
 }
 
-toggle?.addEventListener('click', (event) => {
-  if (reduceMotion) return;
-
-  event.preventDefault();
-  toggle.classList.add('is-switching');
-
-  window.setTimeout(() => {
-    window.location.href = toggle.href;
-  }, 190);
-});
-
 if (reduceMotion) {
   document.documentElement.classList.remove('motion-ready');
 } else {
@@ -61,19 +49,12 @@ if (reduceMotion) {
   revealOnce('[data-motion="footer"]', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0)'] });
 
   let serviceCardsShown = false;
-  let transformationStepsShown = false;
   let approachNotesShown = false;
 
   inView('[data-motion="service-card"]', () => {
     if (serviceCardsShown) return;
     serviceCardsShown = true;
     animate('[data-motion="service-card"]', { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0)'] }, { duration: 0.5, delay: stagger(0.08), ease: 'easeOut' });
-  }, { margin: '0px 0px -10% 0px' });
-
-  inView('[data-motion="transformation-step"]', () => {
-    if (transformationStepsShown) return;
-    transformationStepsShown = true;
-    animate('[data-motion="transformation-step"]', { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0)'] }, { duration: 0.5, delay: stagger(0.07), ease: 'easeOut' });
   }, { margin: '0px 0px -10% 0px' });
 
   inView('[data-motion="approach-note"]', () => {
@@ -83,10 +64,23 @@ if (reduceMotion) {
   }, { margin: '0px 0px -10% 0px' });
 }
 
+const logoCanvas = document.querySelector('.about-logo-canvas');
+if (logoCanvas) {
+  const logoObserver = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    logoObserver.disconnect();
+    import('./about-logo.js').then(({ mountAboutLogo }) => mountAboutLogo(logoCanvas)).catch(() => {
+      // Static logo remains visible when WebGL or image loading fails.
+    });
+  }, { rootMargin: '300px' });
+  logoObserver.observe(logoCanvas);
+}
+
 const introScene = document.querySelector('[data-intro-scene]');
 const introHero = document.querySelector('[data-motion="intro-hero"]');
 const introCard = document.querySelector('[data-motion="intro-card"]');
-const introMotion = window.matchMedia('(min-height: 701px) and (prefers-reduced-motion: no-preference)');
+const introMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const tabletPortrait = window.matchMedia('(min-width: 600px) and (max-width: 1100px) and (orientation: portrait)');
 let introEnabled = false;
 let aboutVisible = false;
 
@@ -94,6 +88,7 @@ function setIntroState(visible) {
   aboutVisible = visible;
   introScene.classList.add('is-about-animating');
   introScene.classList.toggle('is-about-visible', visible);
+  introScene.classList.remove('is-about-settled');
   introHero.inert = visible;
   introCard.inert = !visible;
 }
@@ -102,10 +97,10 @@ function updateIntro() {
   if (!introEnabled) return;
 
   const distance = Math.max(0, -introScene.getBoundingClientRect().top);
-  const completionPoint = Math.ceil(window.innerHeight * 0.5);
-  const reversePoint = Math.ceil(window.innerHeight * 0.4);
+  const completionPoint = Math.ceil(window.innerHeight * 0.25);
+  const reversePoint = Math.ceil(window.innerHeight * 0.2);
   const washProgress = Math.min(distance / completionPoint, 1) * 0.5;
-  introScene.style.setProperty('--intro-wash-y', `${(1 - washProgress) * 100}%`);
+  introScene.style.setProperty('--intro-wash-y', `${(1 - washProgress) * window.innerHeight}px`);
 
   if (!aboutVisible && distance >= completionPoint) setIntroState(true);
   else if (aboutVisible && distance <= reversePoint + 1) setIntroState(false);
@@ -118,13 +113,19 @@ function configureIntro() {
   if (!introScene || !introHero || !introCard) return;
 
   document.documentElement.classList.remove('intro-ready');
-  // Keep overflowing Hero content in normal flow rather than clipping it inside a sticky stage.
-  introEnabled = introMotion.matches && introHero.offsetHeight <= window.innerHeight;
+  const height = window.innerHeight;
+  const cardTop = Math.max(148, Math.min(height * 0.17, 180));
+  const cardBottom = Math.max(172, Math.min(height * 0.21, 210));
+  const cardHeight = introCard.offsetHeight;
+  const top = Math.max(tabletPortrait.matches ? 120 : cardTop, (height - cardHeight) / 2);
+  introEnabled = introMotion.matches && introHero.offsetHeight + (height <= 700 ? 64 : 0) <= height;
+  introScene.style.setProperty('--intro-card-top', `${top}px`);
+  introScene.style.setProperty('--intro-stage-height', `${Math.max(height, top + cardHeight + cardBottom)}px`);
   document.documentElement.classList.toggle('intro-ready', introEnabled);
   if (introEnabled) updateIntro();
   else {
     aboutVisible = false;
-    introScene.classList.remove('is-about-visible', 'is-about-animating');
+    introScene.classList.remove('is-about-visible', 'is-about-animating', 'is-about-settled');
     introScene.style.removeProperty('--intro-wash-y');
     introHero.inert = false;
     introCard.inert = false;
@@ -134,7 +135,7 @@ function configureIntro() {
 function navigateToAbout() {
   if (!introEnabled || window.location.hash !== '#about') return;
 
-  const top = window.scrollY + introScene.getBoundingClientRect().top + window.innerHeight * 0.5;
+  const top = window.scrollY + introScene.getBoundingClientRect().top + window.innerHeight * 0.25;
   window.scrollTo({ top, behavior: 'instant' });
   updateIntro();
 }
@@ -144,7 +145,10 @@ window.addEventListener('scroll', updateIntro, { passive: true });
 window.addEventListener('resize', configureIntro);
 introMotion.addEventListener('change', configureIntro);
 introCard?.addEventListener('transitionend', (event) => {
-  if (event.target === introCard && event.propertyName === 'transform') introScene.classList.remove('is-about-animating');
+  if (event.target !== introCard || event.propertyName !== 'transform') return;
+
+  introScene.classList.remove('is-about-animating');
+  if (aboutVisible) introScene.classList.add('is-about-settled');
 });
 window.addEventListener('pageshow', () => {
   configureIntro();

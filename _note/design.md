@@ -18,12 +18,12 @@
 
 ## Page Structure
 
-- Single-page bilingual website with anchored navigation; English is default at `/`, English compatibility route remains `/en/`, Indonesian is at `/id/`
-- Navigation remains: `About — Services — Approach — Contact — ID/EN`
+- Single-page English website with anchored navigation; `/` is default and `/en/` remains an English compatibility route. Indonesian mode and `/id/` are removed.
+- Navigation: `About — Services — Approach — Contact`; no language toggle.
 - Do not add a `Start a Project` navigation button; `Contact` remains the action entry point
-- Narrative order: Hero / Promise, About / Gap, Transformation Story, Services, Approach, Market-ready Outcome, Contact, Footer
+- Current rendered order: Hero / Promise, About / Gap, Services, Approach, Market-ready Outcome, Contact, Footer. The standalone “The transformation” section is removed; any future transformation story remains a greybox proposal, not a current section.
 - Approach is a real `#approach` section with `Clarify`, `Build`, `Launch`, and `Evolve` stages, not the former `proof` section
-- Transformation chapters: Unbranded Product, Strategy and Direction, Logo and Identity, Packaging, Marketing, Website and Sales Systems, Ready for Market
+- Proposed transformation chapters (not rendered): Unbranded Product, Strategy and Direction, Logo and Identity, Packaging, Marketing, Website and Sales Systems, Ready for Market
 - The story should feel continuous while keeping existing navigation anchors usable
 - Omit chapters that do not have useful, honest content
 - Contact method is still undecided
@@ -53,7 +53,6 @@ Rules:
 - Logo font: `Laries`
 - Main content and UI font: `Poppins`
 - Secondary/display font: `Comfortaa`
-- About CTA font: `Pixe Space`
 - Hero `Digital` highlight font: hosted `Pixelify Sans` until a licensed local pixel font is provided
 
 Rules:
@@ -61,7 +60,8 @@ Rules:
 - Keep `Laries` for logo use only.
 - Use `Poppins` for body copy, navigation, labels, buttons, and forms.
 - Use `Comfortaa` for selected headings or playful supporting text.
-- Use `Pixe Space` only for the About section CTA.
+- About CTA uses the same button font as Hero CTA (`--font-sans`, weight 800); `Pixe Space` is not used.
+- `Poppins` and `Comfortaa` are declared in `--font-sans`/`--font-display` but no font file or stylesheet loads them; browsers currently render system fallbacks. Loading them would change the whole site and needs a separate decision.
 - Use `Pixelify Sans` only for the Hero `Digital` highlight.
 - Do not use more font roles unless design quality clearly requires it.
 - Verify exact internal font family names after font files are added.
@@ -70,8 +70,8 @@ Rules:
 
 - Use responsive editorial composition instead of uniform centered cards.
 - Desktop layout can use asymmetry, overlaps, and framed imagery.
-- Mobile layout should collapse into a clear vertical flow.
-- Keep maximum page content width around `1200px`.
+- Desktop view is the current development priority. Mobile visual refinement is postponed; preserve content access, one-column flow, and no horizontal overflow until a dedicated mobile pass.
+- Use a `1140px` maximum `section-shell` width for Hero, About, all content sections, and footer: `60px` wider than the scrolled desktop navbar's `1080px` cap, but `60px` narrower than the former `1200px` grid. Keep responsive side gutters and the navbar's independent top/scrolled widths; mobile layout stays unchanged.
 - Keep long body copy around `60-70ch`.
 - Use generous spacing and clear section boundaries.
 - Decorative elements must never block reading or clicking.
@@ -122,7 +122,6 @@ Recommended hybrid treatment:
 - Original Hero visual treatment remains: highlighted positioning phrase, star ornament, pixel ornaments, centered text, and existing motion.
 - Positioning copy now identifies Mawken as a Brand to Market Studio.
 - English headline: “A brand to market studio for ideas, products, and digital experiences.”
-- Indonesian headline: “Studio brand to market untuk ide, produk, dan pengalaman digital.”
 - Hero remains text-only. Keep the unbranded product in the transformation story after greybox validation, not as an unapproved Hero visual.
 - Hero headline width is `18ch` for the longer positioning phrase. Font sizes remain desktop `clamp(2.25rem, 4.8vw, 4.65rem)` and mobile at or below `820px` `clamp(1.9875rem, 9vw, 3.6rem)`; the brand highlight uses `0.9em` at `560px` and below. Supporting text sizes unchanged.
 - Hero highlights `brand to market` with Comfortaa and butter block styling because it is the primary positioning phrase. Its increased horizontal padding and `1` line-height separate the letterforms from its outline without changing the headline size. `Digital` keeps Pixelify Sans and primary block styling as a supporting capability; two outer pixel boxes orbit the highlight with smooth easing, while no inner bouncing box is rendered.
@@ -149,8 +148,10 @@ Recommended hybrid treatment:
 ### About
 
 - Explain what Mawken believes, how it works, and why clients should trust it.
-- About CTA may use `Pixe Space` for controlled visual emphasis.
-- Desktop About includes a temporary editorial image; smaller layouts remove it when it competes with copy.
+- About label is `About Us` on `/` and `/en/`, rotated across and slightly beyond the card's upper-left corner. Keep it visible outside the card; reserve space above the title and below the fixed navbar. About content never scrolls internally: if the card cannot fit the Hero–About intro, use normal page scroll.
+- About label uses local `src/assets/FontsFree-Net-ss1.ttf` registered as `Seventies`; license and internal metadata remain unconfirmed. White fill, `paint-order: stroke fill`, and `-9deg` tilt keep retro lettering legible. Above `1020px`, type grows by 50% to `clamp(3.3rem, 6.45vw, 5.55rem)`, and the label moves further toward the upper-left with a safe offset at widths below `1200px`. Narrower widths retain `clamp(2.2rem, 4.3vw, 3.7rem)` type. Stroke is solid black `#000` at `0.1em` (about 7.6px at 1440 wide and 3.5px at 390) with no shadow.
+- Sticker enters with a short fade, drop, rotation, and scale animation when About overlay settles. Reduced motion shows it statically; direct About anchors use `160px` scroll margin to clear the navbar.
+- About uses two columns above `820px`: heading, existing two paragraphs, and CTA together at left; a frameless 1:1 visual slot at right. At `820px` and below they stack. On wide desktop (`75rem` and up), cap the About card alone at `62rem`, give copy a larger share of the two-column grid, scale the heading down slightly, and keep the empty visual proportional; other sections retain the shared `1140px` shell. Wide-desktop height is content-driven: smaller heading/sticker and `7.25rem` top plus `2.5rem` bottom padding reserve label clearance while reducing empty space. This keeps temporary copy and the CTA intact; do not force a fixed card height or internal scroll. New desktop sizing uses relative CSS units, not new pixel-based values. For portrait tablet `600–1100px`, including iPad Pro 13 at `1032×1376`, cap the visual at `220px` and center it in its column; retain at least `120px` top clearance for the fixed navbar/sticker. At all viewport widths, center the card itself within the viewport only when its centered top preserves the safe clearance; otherwise use the clearance and native page scroll for the rest. Never center or realign its heading, paragraphs, CTA, or visual. Widths above `820px` keep two content columns. Landscape keeps desktop content sizing. A full-width Primary-blue About field starts after the Canvas-colored Hero, reserves top clearance for the card, and continues through its bottom spacing in normal flow, including at `820px`. When intro is active, the field is transparent and the original blue wash remains the overlay. Content top padding reserves label clearance across both columns; the card grows with its contents instead of scrolling internally. Keep the card's existing Butter background, Ink border, rounded corners, and offset shadow. Remove the former workspace photo and caption from About. The frameless visual (no border, radius, or background; size and grid slot unchanged) shows a lazy-loaded Three.js scene: a spinning matte vinyl record with grooves, butter label, and a tonearm that drops in. The original Mawken logo from `logo_blue.png`, blue head plus white MawKen lettering, is extruded from traced PNG contours (bevel, letter counters kept, shape unchanged) and lies flat on the record label, spinning with it. On hover the logo lifts out, grows, and turns to a 3/4 angle that shows its thickness; on pointer leave it sinks back. Devices without hover pop the logo out when About is visible; reduced motion renders one still frame with the logo out. The static optimized logo image remains behind the canvas for loading and WebGL failure. The vinyl fills about 96% of the slot width (282 of 294 CSS px at 1440 wide); the tonearm sits in the top-right corner. While hovered, the popped logo turns and shifts toward the pointer with damping and returns to neutral on leave; touch and reduced motion do not track the pointer. Ornaments: 3D eighth notes in Primary, cream, Sage, and Butter float out of the spinning record, and four-point stars twinkle only while the logo is out. Copy uses a record-release theme built only from existing facts; the CTA uses the site button font on Primary blue and the heading carries a Sage offset shadow. The card has no bottom stripes or gradient.
 
 ### Contact CTA
 
@@ -164,7 +165,7 @@ Recommended hybrid treatment:
 - Motion should remain small, fast, and purposeful outside the main transformation sequence.
 - Use one normalized progress value (`0–1`) to synchronize scene, chapter, copy, and background states.
 - Use semantic HTML/CSS for text and interface layers; use Three.js only for the product scene and selected depth objects.
-- Prototype with vanilla Three.js only after the greybox proves the story. React Three Fiber is not currently justified because project has no React runtime.
+- The isolated About logo uses vanilla Three.js as explicitly requested; it does not constitute the separate proposed transformation-story 3D scene. React Three Fiber is not justified because the project has no React runtime. Load About Three.js dynamically near the viewport; limit DPR and stop rendering offscreen or in hidden tabs.
 - Add static WebGL-failure and reduced-motion states from the start.
 - Do not hijack normal wheel, touch, keyboard, or anchor scrolling.
 - Prefer hover/focus changes using color, outline, offset shadow, and slight transform.
@@ -174,10 +175,10 @@ Recommended hybrid treatment:
 - Section parallax is subtle, transform-only, and applied only to visual media, never body text.
 - Hero and About share a sticky two-phase overlay scene. Hero stays at full opacity without scroll-driven movement.
 - During phase one, the Primary wash follows scroll until its top reaches 50% of the viewport. A short `140ms` transform interpolation softens discrete wheel/touch scroll updates without changing the anchor point.
-- At 50%, phase two continues from the current half-screen position and completes the wash and About-card entrance over `760ms` with a continuous ease-out curve, even if scrolling stops.
-- Returning to 40% viewport progress reverses the transition; the separate threshold prevents flicker, with a `1px` tolerance for fractional browser coordinates. The enhanced scene is `205svh`, leaving about `0.55` viewport of bottom dwell after About settles before the sticky scene releases into Services.
-- About links and direct `#about` URLs move to the 50% trigger and complete the overlay. Direct fragment loading is synchronized after the browser finishes native anchor restoration; link activation also focuses the card. Covered Hero controls remain inert.
-- Default layout is normal document flow, also used without JavaScript, for reduced motion, at viewport heights up to `700px`, or when Hero content cannot fit the viewport. This preserves content access rather than clipping tall layouts.
+- At 25% scroll progress, phase two continues from the current half-screen position and completes the wash and About-card entrance over `760ms` with a continuous ease-out curve, even if scrolling stops.
+- Returning to 20% viewport progress reverses the transition; the separate threshold prevents flicker, with a `1px` tolerance for fractional browser coordinates. Position the settled About card at the greater of its viewport-center offset or its existing safe top clearance (`120px` on portrait tablets, otherwise the desktop/mobile clearance). This centers the card where safe without changing its internal grid or alignment. The enhanced scene is at least `205svh`; when About exceeds the viewport, size the sticky stage for the whole card plus top/bottom clearance and extend the scene so page scroll reveals lower content before Services. Move the wash by viewport-height distance rather than stage-height percentage, preserving the half-screen handoff.
+- About links and direct `#about` URLs move to the 25% trigger and complete the overlay. Direct fragment loading is synchronized after the browser finishes native anchor restoration; link activation also focuses the card. Covered Hero controls remain inert.
+- Default layout is normal document flow, also used without JavaScript, for reduced motion, or when Hero content cannot fit the viewport (including its `64px` top/bottom padding at heights up to `700px`). No fixed viewport-height cutoff disables the transition on a non-maximized desktop window. A tall About card does not disable intro: the stage grows to contain it and native page scroll exposes its lower content without internal scrolling. In normal flow the Primary-blue About field persists through the `820px` tablet breakpoint.
 - Use `content-visibility: auto` for below-hero sections as native lazy rendering.
 
 ## Responsive Rules

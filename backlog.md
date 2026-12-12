@@ -1,19 +1,19 @@
 # Mawken Website Refactor Backlog
 
-Status: initial narrative structure and bilingual copy implemented; greybox and Three.js not started.
+Status: initial narrative structure, English copy, and standalone About Three.js logo implemented; transformation-story greybox and scene not started.
 
 Source of truth: `/Users/iam/mawken-website-handoff.md`, with current repository behavior documented in `_note/PROJECT_MEMORY.md`.
 
 ## Goal
 
-Refactor the single-page bilingual site into one continuous transformation story: an idea or product becomes a brand ready for market. Keep semantic HTML/CSS as the content layer. English is default at `/`, `/en/` remains as a compatibility route, and Indonesian is at `/id/`.
+Refactor the single-page English site into one continuous transformation story: an idea or product becomes a brand ready for market. Keep semantic HTML/CSS as the content layer. English is default at `/`; `/en/` remains as a compatibility route. Indonesian mode has been removed.
 
 ## Decisions recorded
 
-- Keep single-page structure and existing navigation: `About — Services — Approach — Contact — ID/EN`.
+- Keep single-page structure and navigation: `About — Services — Approach — Contact`. Services follows About directly; the standalone “The transformation” section is no longer rendered.
 - Do not add `Start a Project` navigation button.
 - Use `Services`, not `Capabilities`.
-- Prototype with vanilla Three.js only if the greybox proves the story and performance direction. React Three Fiber is not currently justified because the site has no React runtime.
+- The standalone About logo uses vanilla Three.js at the user's request. Prototype a separate transformation-story scene only if greybox proves its pacing and performance. React Three Fiber is not justified without a React runtime.
 - Keep Three.js limited to visual product objects. Keep copy, navigation, services, approach, digital mockups, and contact content in semantic HTML/CSS.
 - Use one normalized progress value (`0–1`) as the shared source for scene, chapter, copy, and background state.
 - Add reduced-motion, WebGL failure, and static-state fallbacks from the beginning.
@@ -24,14 +24,14 @@ Refactor the single-page bilingual site into one continuous transformation story
 
 ### 1. Narrative specification
 
-- [x] Define initial semantic chapters: Hero / Promise, About / Gap, Transformation Story, Services, Approach, Market-ready Outcome, Contact.
-- [x] Draft English and Indonesian copy for About, Services, Approach, and Contact; review and approval still pending.
+- [x] Define current rendered sections: Hero / Promise, About / Gap, Services, Approach, Market-ready Outcome, Contact. Standalone Transformation Story was removed; any future version awaits greybox review.
+- [x] Draft English copy for About, Services, Approach, and Contact; review and approval still pending. Indonesian draft was removed with `/id/`.
 - [ ] Map each chapter to business message, DOM state, visual state, progress range, hold duration, and navigation anchor.
 - [ ] Decide whether the almond milk example is fictional, neutral, or presented as a mini case study.
 
 ### 2. Greybox structure
 
-- [x] Refactor `src/components/HomePage.astro` into the transformation-story structure while retaining bilingual content.
+- [x] Refactor `src/components/HomePage.astro` into English-only semantic sections; the initial standalone transformation section was subsequently removed.
 - [ ] Add sticky story canvas placeholder and semantic chapter layers.
 - [ ] Preserve working anchors, keyboard navigation, focus behavior, and direct route URLs.
 - [ ] Validate desktop and mobile composition before production 3D work.
@@ -63,7 +63,7 @@ Refactor the single-page bilingual site into one continuous transformation story
 - [ ] Produce premium stylized bottle model with stable node names and label morph target.
 - [ ] Export and validate GLB, textures, morph targets, and animation clips.
 - [ ] Optimize textures and geometry only after measuring real device behavior.
-- [ ] Test iPhone Safari, mid-range Android, slow network, reduced motion, and both language routes.
+- [ ] Test iPhone Safari, mid-range Android, slow network, reduced motion, and both English routes.
 
 ### 7. Optional outputs
 
@@ -72,16 +72,32 @@ Refactor the single-page bilingual site into one continuous transformation story
 
 ## Current risks
 
+- Development currently prioritizes desktop view. Mobile visual refinement is postponed; preserve page-scroll access and no horizontal overflow in the meantime. Existing mobile navbar/Hero crowding remains open.
 - Current site direction is playful 1960s retro with editorial photography; handoff direction is premium product scrollytelling. Greybox review must resolve this visual-direction change.
 - Final 3D quality and mobile performance are unknown until real assets and devices are tested.
 - Existing contact method, final copy, product-example framing, and asset hosting remain undecided.
 
 ## Progress log
 
+- 2026-12-12: About fixes. Sticker now has a solid black `0.1em` stroke with no shadow. CTA uses the Hero button font in place of `Pixe Space`. Removed the bottom stripe gradient. The vinyl was enlarged to about 96% of the slot after a ratio audit (previously about 73%). The popped MawKen logo follows the pointer while hovered. Added floating 3D music notes and twinkling four-point sparkles. Grid and slot sizes are unchanged. Build/diff and Playwright passed on both routes across four viewports in normal and reduced motion, with touch and fallback also checked. Finding: Poppins and Comfortaa are declared but not loaded site-wide.
+- 2026-12-12: Redesigned About as a retro record release. Removed the visual frame; the original Mawken logo with MawKen lettering is now true extruded 3D from traced PNG contours, lying flat on a spinning vinyl label and lifting out to a 3/4 angle on hover (auto pop-out on touch, still frame under reduced motion). New record-themed copy from existing facts, `Pixe Space` CTA, retro shadows and bottom stripes; grid and element order unchanged. Contour tracer has an assert self-check. Build/diff and Playwright MCP passed on both routes across four viewports. Lazy chunk 567,415 bytes; `Pixe Space` font file still missing.
+- 2026-12-12: Replaced the About visual placeholder with a lazy Three.js matte-clay cat logo traced from the PNG exterior, shallow raised lettering texture, blinking/glancing eyes, twitching right ear, squash-bounce, orbiting pencil/package/price tag/pixel cursor/star, and yarn ball/thread. Static optimized logo remains visible during load or WebGL failure; reduced motion draws a still frame. Card dimensions and content grid unchanged. `three@0.187.0`; About chunk 569,307 bytes versus initial page script 29.2 KiB, Vite warns over 500 kB. Build/diff and Playwright MCP checks passed on both routes at desktop, tablets and phone in normal/reduced motion; fallback, forward/reverse, CTA focus, and overflow checked. Raster contour is approximate and text is a textured plane; no cursor interaction, GPU profiling, physical devices, or other browsers. `npm install` reported 12 audit advisories; no automatic upgrades.
+- 2026-12-12: Positioned the About card (not its heading, copy, CTA, or visual) at viewport center when it clears the navbar/sticker; otherwise retain safe top spacing and page-scroll access. Both routes passed build/diff and Playwright MCP checks at desktop, tablet portrait, and phone widths, including anchors, forward/reverse, CTA focus, reduced motion, and no horizontal overflow. “The transformation” remains removed, with Services directly after About. One `/en/#services` reduced-motion deep-link sample settled above its target; investigate separately. Physical devices and other browsers not checked.
+- 2026-12-11: Corrected missed iPad Pro 13 portrait width `1032px` by extending About centering/visual rules to `1100px` portrait. Before: card center offset −200.38px at 1032×1376; after: +0.12px on `/` and `/en/`, screenshots inspected. Build passed; Playwright MCP checked 768/834/1024px portraits, 1376×1032 landscape, short-height access, transition/reverse, CTA focus, reduced motion, and no horizontal overflow. Physical device/other browsers not checked.
+- 2026-12-11: Extended About card portrait centering and 220px visual cap through 1024px, covering iPad 834px and 1024px while preserving two columns above 820px and desktop landscape. `npm run build` passed; Playwright MCP on both routes measured center offsets within 0.23px at four portrait sizes, with short-height scroll access, reverse, reduced motion, focus and no horizontal overflow. Physical tablets/other browser engines not checked.
+- 2026-12-11: Removed the fixed 701px intro activation cutoff after Playwright reproduced missing Hero–About animation in non-maximized desktop windows; Hero-fit safety remains. On tablet portrait 600–820px the About visual is capped at 220px and the card vertically centered when it fits, while landscape retains desktop composition. Build/diff passed; Playwright MCP checked both routes at desktop-short, portrait, landscape, reduced-motion, reverse, focus and native-scroll states. Physical devices and other browser engines not checked.
+- 2026-12-11: Restored the Hero–About blue sweep at ordinary desktop heights by letting the sticky intro stage grow around the whole About card and moving the wash by viewport height rather than stage percentage. Native page scroll exposes lower card content without inner scroll; the normal-flow blue field remains through tablet 820px. Build/diff passed; Playwright MCP checked both English routes at five sizes with normal/reduced motion, including reverse, `#about`, resize, scroll access, and no horizontal overflow. Desktop priority remains; mobile polish deferred.
+- 2026-12-11: Restored full-width Primary-blue backdrop behind About in normal page flow, through bottom spacing and the `820px` tablet breakpoint. Hero remains Canvas; active intro still uses its blue wash. Build and diff checks passed; Playwright MCP checked both English routes at five viewport sizes with normal/reduced motion (20 states), including page-scroll access without inner or horizontal scrolling. Desktop remains prioritized; mobile polish deferred.
+- 2026-12-11: About top spacing now belongs to shared content wrapper; removed inner card scrolling and intro height cap. Intro runs only when both Hero and full About card fit; otherwise page scroll exposes CTA and visual. Build/diff checks passed; Playwright MCP checked both English routes across desktop and minimum-safety mobile sizes with normal/reduced motion. Desktop development prioritized; mobile polish deferred.
+- 2026-12-11: About changed from three columns with a stock workspace photo to two columns: existing heading, paragraphs, CTA together and an empty, labeled 1:1 visual container awaiting the animated 3D logo. Stacks at `820px` and below; card identity retained. `npm run build && git diff --check` passed; Playwright MCP checked `/` and `/en/` across six widths and two motion settings for spacing, focus, inner scroll, and overflow. 3D asset/animation not built.
+- 2026-12-11: Widened shared desktop content/footer grid from `1080px` to `1140px`, keeping the scrolled navbar's `1080px` cap and mobile side gutters unchanged. Build and `git diff --check` passed; Playwright MCP verified both English routes at six widths in normal/reduced motion, including section/footer alignment, label clearance, and no horizontal overflow.
+- 2026-12-11: Removed Indonesian route, content, language toggle, and sitemap entry. Desktop About sticker type/stroke increased by 50%; shared content and footer width capped at `1080px`. Build and focused Playwright MCP checks passed on `/` and `/en/` at desktop and mobile widths; full story greybox remains pending.
+- 2026-12-08: About overlay now triggers at 25% viewport progress, reverses at 20%, and direct `#about` navigation targets 25%.
+- 2026-12-08: About label changed to `About Us` on both routes. Added local `src/assets/FontsFree-Net-ss1.ttf` as `Seventies`, rotated sticker styling, and scroll-triggered sticker entrance with reduced-motion fallback. Build and `git diff --check` passed; browser verification remains pending.
 - 2026-12-07: Read and accepted handoff direction for discussion.
 - 2026-12-07: Confirmed proposed structure and documented vanilla Three.js recommendation.
 - 2026-12-07: Created backlog and aligned repository documentation.
-- 2026-12-07: Implemented initial semantic rework, `Approach` stages, English default `/`, `/en/` compatibility, and Indonesian `/id/`. Greybox and final copy approval pending.
+- 2026-12-07: Implemented initial semantic rework, `Approach` stages, English default `/`, `/en/` compatibility, and Indonesian `/id/` (later removed on 2026-12-11). Greybox and final copy approval pending.
 - 2026-12-07: Restored original text-only Hero design and Creative/Digital highlight on all routes. Kept new story structure below Hero.
 - 2026-12-07: Updated Hero jargon to Brand to Market Studio language while preserving original visual treatment, layout, and motion.
 - 2026-12-07: Highlighted `brand to market` with the former Creative treatment and kept `digital` with the former Digital treatment.

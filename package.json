@@ -11,6 +11,7 @@
     "@astrojs/check": "latest",
     "astro": "latest",
     "motion": "^13.2.0",
+    "three": "^0.187.0",
     "typescript": "latest"
   },
   "devDependencies": {

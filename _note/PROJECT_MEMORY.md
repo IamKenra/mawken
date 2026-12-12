@@ -15,7 +15,7 @@
 - Motion package installed for lightweight interaction.
 - Tailwind is integrated through `@tailwindcss/vite`; custom CSS remains for JavaScript state, intro transitions, decorative geometry, and parallax.
 - No React runtime.
-- Planned story refactor uses semantic Astro HTML/CSS plus a possible vanilla Three.js visual layer; React Three Fiber is not currently justified.
+- About has an isolated vanilla Three.js vinyl-and-logo visual; the separate proposed narrative-story 3D layer remains unbuilt. React Three Fiber is not justified.
 
 ## Commands
 
@@ -29,30 +29,31 @@
 - `_note/design.md` - design spec and Figma-derived dimensions.
 - `AGENTS.md` - repo guidance and verified commands.
 - `src/layouts/BaseLayout.astro` - SEO layout and metadata.
-- `src/components/HomePage.astro` - shared bilingual page component.
-- `src/scripts/home.js` - Motion entrances, parallax, navbar border state, and threshold-triggered Hero–About overlay.
+- `src/components/HomePage.astro` - shared English homepage component.
+- `src/scripts/home.js` - Motion entrances, parallax, navbar border state, threshold-triggered Hero–About overlay, and near-viewport dynamic import of the About logo.
+- `src/scripts/about-logo.js` - lazy Three.js vinyl/logo scene, hover pop-out, and WebGL/reduced-motion fallback lifecycle.
+- `src/scripts/logo-contours.js` - pixel-edge contour tracer with simplification and hole detection; self-check `node src/scripts/logo-contours.check.mjs`.
 - `src/pages/index.astro` - English default route.
 - `src/pages/en/index.astro` - English compatibility route.
-- `src/pages/id/index.astro` - Indonesian route.
-- `src/styles/global.css` - Tailwind import, Mawken theme tokens, custom state/animation CSS, and responsive styling.
+- `src/styles/global.css` - Tailwind import, Mawken theme tokens, local Seventies font registration, custom state/animation CSS, and responsive styling.
 - `src/assets/logo_blue.png` - single permanent navbar logo; blue at the top and filtered white inside the scrolled blue dock.
 - `src/assets/logo_white.png` - retained legacy logo variant; not rendered by the current homepage.
 - `src/assets/editorial/` - three local Unsplash placeholder images used for layout exploration.
 - `_note/IMAGE_CREDITS.md` - source IDs, provisional credits, license link, and replacement warning for placeholder photography.
 - `_note/VERIFICATION.md` - build/browser checks, interaction evidence, and verification limits.
-- `src/content/site-content.ts` - shared English-default and Indonesian narrative content.
+- `src/content/site-content.ts` - English narrative content.
 
 ## SEO Status
 
-- `lang` set per route: `en` for `/` and `/en/`, `id` for `/id/`.
+- `lang` is `en` for `/` and `/en/`; `/id/` is no longer built.
 - Canonical URLs generated from `Astro.site`.
 - Current site URL: `https://mawken.com`.
 - Open Graph and Twitter Card metadata implemented.
 - `og:locale` set per route.
-- `hreflang` alternates include `id` at `/id/`, `en` at `/`, and `x-default` at `/`.
+- `hreflang` alternates include `en` and `x-default`, both at `/`; there is no `id` alternate.
 - JSON-LD `Organization` implemented.
 - `public/robots.txt` exists.
-- `public/sitemap.xml` includes canonical routes `/` and `/id/`; `/en/` is a compatibility route.
+- `public/sitemap.xml` lists only canonical `/`; `/en/` is a compatibility route.
 - Placeholder contact email: `hello@mawken.com`.
 - Placeholder OG image: `public/og-image.svg`.
 
@@ -71,9 +72,9 @@
 - The logo remains permanently at the navbar's left edge. At the top it is blue over the transparent navbar; after scrolling, the navbar becomes `#fff`, the dock becomes Primary blue, and CSS filters the logo white.
 - Body background is flat Canvas `#fbfcee`; previous radial/grid texture removed.
 - Design dials: ENERGY 3 / RHYTHM 3 / MOTION 2.
-- Page composition now uses editorial asymmetry and varied section widths rather than a uniform card grid.
+- Page composition retains varied editorial arrangements inside a shared `section-shell` maximum width of `1140px` for Hero, About, remaining sections, and footer. At `1440px` and above, this is `60px` wider than the unchanged scrolled navbar (`1080px` maximum), and `60px` narrower than the former `1200px` grid.
 - Navbar is fixed over the page and reserves no layout height. One accessible logo link remains permanently at its left edge; there is no Hero logo, duplicate logo, or DOM reparenting.
-- At scroll position zero, card background, outline, divider, shadow, and dock background are transparent; the logo remains blue while navigation and language controls stay visible.
+- At scroll position zero, card background, outline, divider, shadow, and dock background are transparent; the logo remains blue while navigation stays visible.
 - When `window.scrollY > 0`, the navbar restores its white card, `#bfc1b1` lines, offset shadow, and `100px × 70px` Primary-blue logo dock. The same stationary logo is filtered white only while scrolled.
 - Navbar transitions width over `440ms`; surface, dock, and logo filter states use `260ms`. Top-state maximum width is `1440px`; desktop scrolled maximum is `1080px` (75%). A fluid intermediate cap preserves navigation fit, and widths at or below `820px` remain full available width.
 - Navbar height: `70px`; radius: `20px`; it is a direct child of the layout slot, not wrapped in `<header>`.
@@ -81,18 +82,6 @@
 - Transparent top-state logo is 150% of docked width: `102px` with intrinsic height about `68px`. Its link area is `127×70px` with `24px` left padding on desktop, and `119×70px` with `16px` left padding at `820px` and below. Navbar overflow is visible in this state to prevent clipping.
 - Scrolled logo returns to `68px` wide with intrinsic height about `45.3px`; the blue dock is `100×70px` on desktop and `82×70px` at `820px` and below, with no left padding. Scrolled navbar overflow is hidden to preserve the card radius.
 - Visible `Mawken` text remains removed from navbar.
-
-## Language Toggle
-
-- Toggle links between `/` and `/id/`; `/en/` also links to `/id/`.
-- Toggle is an anchor, so it works without JavaScript.
-- Toggle has click animation before navigation when motion is allowed.
-- Toggle background: `#f7ebaf`.
-- Toggle knob: `#cddca5`.
-- Toggle stroke removed.
-- Toggle size: `74px × 40px`.
-- Toggle knob: `34px × 34px`.
-- Toggle slots have no visual gap.
 
 ## Motion Status
 
@@ -106,16 +95,16 @@
     - Hero highlight fill reveal for `Creative` and `Digital`.
     - Hero star and pixel-corner reveal. Hero has no logo or supporting visual.
     - Two-phase sticky Hero-to-About overlay: Hero remains fully opaque and stationary while the Primary wash follows scroll until it covers half the viewport.
-    - Scroll-linked wash movement uses a `140ms` transform interpolation to smooth wheel/touch updates. At 50% viewport progress, the wash and About card continue from the half-screen handoff and complete automatically over `760ms` without more scrolling.
-    - Returning to 40% reverses it; rounded thresholds plus a `1px` coordinate tolerance keep reverse stable on fractional viewport heights. The scene is `205svh`, giving About about `0.55` viewport of dwell before release into Services.
+    - Scroll-linked wash movement uses a `140ms` transform interpolation to smooth wheel/touch updates. At 25% viewport progress, the wash and About card continue from the half-screen handoff and complete automatically over `760ms` without more scrolling.
+    - Returning to 20% reverses it; rounded thresholds plus a `1px` coordinate tolerance keep reverse stable on fractional viewport heights. The scene stays at least `205svh`; when the card is taller, it grows with the sticky stage to leave scroll room before Services.
     - Section component entrance on first viewport entry.
    - Service card stagger on scroll.
    - Proof note stagger on scroll.
    - Subtle visual-only parallax via `data-visual-parallax`; body text no longer moves with scroll.
    - CTA press feedback.
 - `prefers-reduced-motion` disables Motion behavior.
-- Normal document flow is the default without JavaScript. Intro enhancement (`html.intro-ready`) only activates with motion allowed, viewport height above `700px`, and Hero content fitting the viewport. Resize and media changes re-evaluate the fallback.
-- About anchors and direct `#about` URLs move to the 50% trigger and open the overlay. Direct fragment loading is re-synchronized after native browser anchor restoration whether the module initializes before or after `load`. About-link activation focuses the card; hidden About and covered Hero controls are made inert as appropriate.
+- Normal document flow is the default without JavaScript. The full-width Primary-blue `.about-field` starts after the Canvas-colored Hero and extends beyond the About card through its bottom spacing, including at the `820px` tablet breakpoint. Intro enhancement (`html.intro-ready`) activates with motion allowed when the Hero fits the viewport; at heights up to `700px`, the existing `64px` fallback Hero padding must also fit. There is no fixed `701px` activation threshold. The About card no longer has to fit inside one screen. When active, `.about-field` becomes transparent; the blue wash moves by viewport-height increments inside a sticky stage sized to contain the full card plus top/bottom clearance. The scene grows with the stage while retaining its original minimum `205svh` duration; page scroll exposes the card's lower content. Reduced motion, Hero-too-tall fallback, and resize use normal document flow.
+- About anchors and direct `#about` URLs move to the 25% trigger and open the overlay. Direct fragment loading is re-synchronized after native browser anchor restoration whether the module initializes before or after `load`. About-link activation focuses the card; hidden About and covered Hero controls are made inert as appropriate.
 - `html.motion-ready` hides animated targets before entrance; removed when reduced motion is active.
 - Inline fallback removes `motion-ready` after 2.5 seconds if the Motion module fails before initialization completes, preventing permanently hidden content.
 - CTA press feedback uses CSS `:active`; duplicate JavaScript pointer listeners were removed.
@@ -125,22 +114,20 @@
 ## Planned Story Refactor
 
 - English is now default at `/`; `/en/` remains an English compatibility route with the same canonical URL.
-- Indonesian lives at `/id/`; the language toggle links `/` and `/id/`.
-- Preserve navigation: `About — Services — Approach — Contact — ID/EN`.
+- Indonesian route and language toggle are removed; keep `About — Services — Approach — Contact`.
 - Do not add `Start a Project`; existing `Contact` remains the action entry point.
-- Proposed narrative order: Hero / Promise, About / Gap, Transformation Story, Services, Approach, Market-ready Outcome, Contact, Footer.
+- Current rendered order: Hero / Promise, About / Gap, Services, Approach, Market-ready Outcome, Contact, Footer. The standalone “The transformation” section and its dedicated copy, CSS, and entrance animation are removed; a future transformation story remains provisional greybox work.
 - Transformation chapters: Unbranded Product, Strategy and Direction, Logo and Identity, Packaging, Marketing, Website and Sales Systems, Ready for Market.
 - Keep copy, navigation, service content, approach, digital mockups, and contact content in semantic DOM. Use Three.js only for product objects and selected depth layers.
 - Drive scene and DOM chapter state from one normalized progress value (`0–1`). Keep timeline ranges provisional until greybox validation.
 - Add reduced-motion, WebGL failure, and static-state fallbacks from the start.
-- Track remaining work in `backlog.md`; semantic structure and initial bilingual copy are implemented, but greybox and Three.js runtime have not started.
+- Track remaining work in `backlog.md`; semantic structure, English copy, and the isolated About Three.js logo are implemented. Narrative greybox and transformation-story Three.js scene have not started.
 
 ## Hero Headline
 
-- Hero design remains the original highlighted treatment, but positioning copy now uses Brand to Market Studio language on `/`, `/en/`, and `/id/`.
+- Hero design remains the original highlighted treatment; Brand to Market Studio copy appears on `/` and `/en/`.
 - English Hero headline: “A brand to market studio for ideas, products, and digital experiences.”
-- Indonesian Hero headline: “Studio brand to market untuk ide, produk, dan pengalaman digital.”
-- Supporting copy and CTA are localized by route.
+- Supporting copy and CTA are English on both routes.
 - Hero headline uses `max-width: 18ch` to balance the longer positioning phrase with the rest of the copy. Desktop and mobile type sizes remain `clamp(2.25rem, 4.8vw, 4.65rem)` and `clamp(1.9875rem, 9vw, 3.6rem)` respectively.
 - `brand to market` is highlighted with Comfortaa, animated butter fill, solid outline, offset shadow, and three star ornaments because it carries Mawken's primary positioning. Its box uses balanced horizontal padding and `1` line-height so the text has breathing room inside the outline at desktop and mobile sizes.
 - `Digital` is highlighted with hosted Google Font `Pixelify Sans`, animated primary fill, cream text, two outer pixel boxes, and offset shadow because it names a supporting capability. The two outer boxes orbit its highlight with smooth easing; no inner bouncing box remains, and reduced motion leaves the outer boxes static.
@@ -152,12 +139,15 @@
 
 ## Editorial Layout and Copy
 
-- Initial Indonesian and English narrative copy now positions Mawken as a Brand-to-Market Studio without implying almond milk or F&B specialization.
+- Current English narrative copy positions Mawken as a Brand-to-Market Studio without implying almond milk or F&B specialization.
 - Current visual implementation remains playful 1960s retro while transformation-story layout is evaluated.
 - Final About, Services, Approach, Contact, and product-example copy remain open and require a dedicated narrative pass.
 - Generic capability-proof placeholder replaced by three honest working principles.
 - Services changed from a uniform three-card grid to varied editorial rows.
-- Hero, About, and Services use three local Unsplash placeholder images with clear on-page or repository disclosure.
+- Services retains a local Unsplash placeholder image with on-page disclosure; About's former workspace image and caption are no longer rendered.
+- About label reads `About Us` on `/` and `/en/`, uses local `src/assets/FontsFree-Net-ss1.ttf` registered as `Seventies`, and sits across the card's upper-left edge, outside the scrollable `.about-content`. On desktop above `1020px`, type is `clamp(3.3rem, 6.45vw, 5.55rem)` with a solid black `0.1em` stroke behind the white fill and no shadow; at narrower widths it remains `clamp(2.2rem, 4.3vw, 3.7rem)`. Rotation stays `-9deg`. Shared About content top padding and a viewport-safe left offset keep label separate from title and navbar. The card grows with content and has no internal scroll; `scroll-margin-top: 160px` protects direct About anchors. Sticker animates after the overlay settles and stays static under reduced motion.
+- Desktop development is the current priority; mobile visual refinement is postponed. At narrow widths, minimum safety remains: content can be reached through page scroll, the two About columns stack, and no horizontal overflow.
+- About now uses two internal columns at widths above `820px`: existing heading, both paragraphs, and CTA together on the left; a frameless, clipped, centered 1:1 visual slot on the right. At widths from `75rem`, the card alone caps at `62rem`, copy gains width via a `1.3fr / 0.7fr` grid, the heading uses `clamp(3rem, 3.9vw, 3.65rem)`, and the square visual stays within its column. No new pixel-based CSS values were added; the shared section shell remains `1140px`. At `820px` and below they stack. At `600–1100px` portrait, including iPad Pro 13 at `1032×1376`, the visual is capped at `220px` so the card fits typical tablet heights; the enhanced card is centered vertically at every viewport width when its upper edge clears the safe top spacing (at least `120px` on portrait tablets; existing desktop/mobile clearance otherwise). When it cannot fit safely, the card stays below the navbar and page scroll exposes its lower content. Only the card moves: its two-column grid and left-aligned copy above `820px`, stacked layout below, and full-size landscape visual stay unchanged. The container has a descriptive `role="img"` label. Its PNG logo fallback remains visible until the lazy Three.js canvas loads or whenever WebGL fails. The PNG alpha is traced into the blue head (outer contour) and the enclosed transparent MawKen lettering; both are extruded with bevels and letter counters, the lettering standing proud of the head. The logo lies flat on a spinning vinyl label, lifts out to a 3/4 angle on hover, sinks back on pointer leave, pops out automatically on `hover: none` devices, and renders one still popped frame under reduced motion. Rendering runs only while visible and the tab is active. Geometry traced from a raster PNG is approximate, not an official vector model. The visual slot has no border, radius, or background; the card background, border, radius, and shadow remain unchanged. About copy now uses a record-release theme from existing facts only; CTA `Tell us about your product` uses the Hero button font (`--font-sans`, 800) on Primary blue (white text 4.97:1); `Pixe Space` is unused. Vinyl fills about 96% of the slot; the popped logo follows the pointer while hovered; 3D music notes float from the record and four-point sparkles twinkle while the logo is out. No bottom stripe/gradient on the card. Poppins and Comfortaa are declared but never loaded, so system fonts render site-wide.
 - Placeholder images do not represent Mawken's office, team, clients, or project work.
 - Astro generates responsive WebP variants; hero image is eager and high priority, lower images are lazy.
 - Unsplash page/API access was blocked during implementation; photographer credits in `_note/IMAGE_CREDITS.md` remain provisional and require browser confirmation before production.
@@ -165,19 +155,22 @@
 ## Completed
 
 - Created minimal Astro project.
-- Added static bilingual routes.
+- Added static routes (English `/` and `/en/` remain; Indonesian `/id/` was removed in the desktop refinement).
 - Added SEO metadata, JSON-LD, robots, sitemap, favicon, and OG image.
-- Implemented current navbar design and language toggle.
+- Implemented current navbar design (language toggle removed in the desktop refinement).
 - Added `src/assets/logo_white.png` as navbar logo.
 - Installed Motion and added first interaction layer.
 - Build succeeded with `npx astro build` after Motion integration.
 - Added highlighted hero headline and hosted Pixelify Sans.
 - Removed hero artwork and parallax after simplifying first section.
 - Added subtle section parallax and once-per-visit component entrance animations.
-- Reworked bilingual copy and page layout around editorial photography, varied service rows, and explicit working principles.
+- Reworked copy and page layout around editorial photography, varied service rows, and explicit working principles; only English copy remains.
 - `npm run build` succeeded after editorial layout and placeholder image integration.
 - Local Astro dev server returned HTTP 200 for `/` and `/en/` after the redesign.
 - `npm run build` succeeded (exit code 0) after the 25% Hero headline size reduction. Browser layout and interaction verification not run for this change.
+- About overlay refinements completed: trigger and direct-anchor position use 25% viewport progress, reverse threshold uses 20%, About label changed to `About Us`, local Seventies font registered, and sticker entrance is tied to About visibility. Earlier `npm run build` and `git diff --check` passed; the original label revision was not browser-verified at that time.
+- About label typography follow-up (before corner overlap): `npm run build` passed (0 errors, 0 warnings, 1 existing hint). Chrome 158 static preview checked white fill, Ink stroke, title spacing, and horizontal bounds on all three routes at `320`, `390`, `820`, and `1440px`, with motion enabled and reduced; all 24 states passed. A second pass increased type to `25.6–41.6px`, tilt to `-9deg`, and stroke to `2px`. Build and another 24 browser checks passed; minimum title gap `28.9px`, no card or page overflow. Final paint-order fix was visually checked in 24 route/width/motion screenshots and four animation phases at each of four widths on `/id/`; label remained readable with a minimum `28.8px` gap. Full interaction audit was not repeated.
+- Corner-overlap follow-up: `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked `/`, `/en/`, and `/id/` at 320/390/820/1440px in normal and reduced motion: 24 settled About states passed, minimum label/title gap `20.4px`, minimum label/navbar gap `27.6px`, no horizontal overflow. At `320×740`, About CTA gained visible `3px` focus outline and scrolled into view inside the card; sticker entrance sampled on 320px stayed in viewport with no collision. Full Hero/navbar interaction audit was not repeated.
 - Navbar scroll border change verified with `node --test tests/navbar-border.test.mjs` (1 passing test) and `npm run build` (exit code 0).
 - Headless Chrome verified navbar top/scroll/back-to-top border colors on `/` and `/en/` at widths `1440`, `820`, `390`, and `320px`: no navbar dimension changes or horizontal overflow; shadow unchanged; keyboard focus visible. Reduced-motion scroll state also verified; no uncaught JavaScript exceptions during these checks. This verification covered navbar border behavior, not a full interaction audit.
 
@@ -194,6 +187,21 @@
 - HD/clipping follow-up verified the generated `306×204` source at device scale 2 on both routes at `1440×900`, `390×844`, and `320×740`. Top logo rendered fully at `102×68px`; scrolled logo stayed inside the 70px card at `68×45.3px`. No JavaScript exceptions or horizontal overflow occurred.
 - 2026-12-07: Initial narrative rework built successfully with English default `/`, English compatibility `/en/`, Indonesian `/id/`, transformation chapters, and `#approach` stages. Browser review and final greybox validation remain pending.
 - Hero highlight maps `brand-to-market` to the former Creative treatment. The longer phrase stays on one line; at `560px` and below its font size is `0.9em`. Headline width increases to `18ch` to keep box and surrounding text proportional.
+- 2026-12-11 desktop refinement: removed Indonesian route/toggle/content and `/id/` sitemap entry; `/` and `/en/` stay English. Shared `section-shell` initially capped all sections and footer at `1080px`; desktop About sticker increased type/stroke by 50%, with extra title clearance and a viewport-safe corner offset. Build passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked two routes at 1024/1440/1600px for section alignment, sticker clearance, and no overflow; 320/390/820px in normal/reduced motion stayed within bounds.
+- 2026-12-11 About transition restoration: removed the full-card-fit gate that suppressed the blue wash at 1440×900. The sticky stage now grows to fit the About card plus clearances, while wash travel remains based on viewport height and page scroll reveals content below the viewport. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked `/` and `/en/` at 1440×900, 1024×768, 821×900, 820×900, and 1440×1200 in normal/reduced motion: moving/settled wash, anchors, reverse, resize, scroll access, no inner/horizontal overflow. The blue About fallback still covers tablet 820px; desktop priority and postponed mobile polish remain.
+- 2026-12-11 About background follow-up: wrapped the About card in a full-width Primary-blue field with intro top clearance and bottom spacing. Hero remains Canvas-colored; intro-enabled mode keeps the field transparent and uses the existing wash. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing hint). Playwright MCP checked both routes at 1440×900, 1024×768, 820×900, 821×900, and 1440×1200 with normal/reduced motion; fallback blue, active overlay, scroll access, and no horizontal/inner scroll passed. Desktop remains the priority; mobile polish is postponed.
+- 2026-12-11 About height follow-up: moved label clearance to `.about-content` top padding and removed its internal scroll and the intro card height cap. The Hero–About overlay now activates only when the full card fits between viewport clearances; otherwise normal document scroll keeps CTA and visual reachable. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked both routes on desktop and narrow widths with normal/reduced motion; desktop refinement remains priority, mobile polish deferred.
+- 2026-12-11 desktop grid follow-up: raised only the shared `section-shell` maximum to `1140px`; scrolled navbar remains capped at `1080px`. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked `/` and `/en/` at 1024/1440/1600/820/390/320px with normal and reduced motion: Hero, About, remaining sections, and footer align at 992/1140/1140/788/358/288px; label stays inside viewport and clear of title/navbar (minimum gaps 9.36px/12.37px), with no horizontal overflow.
+
+- 2026-12-11 desktop/tablet About follow-up: removed fixed `701px` intro gate while retaining the Hero-fit fallback; portrait tablet visual capped at `220px`, and fitting cards centered in the viewport. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP checked `/` and `/en/` at 1200×700, 1024×650/480, 768×1024/900, 820×1180, and 1180×820: short desktop transition/reverse, fallback at 480px, centered portrait, unchanged landscape, reduced motion, scroll access, focus outline, and no horizontal overflow. Native `scrollIntoView` exposes the CTA on short windows; bare programmatic focus alone can leave it below the viewport.
+
+- 2026-12-11 tablet portrait centering follow-up: widened portrait-only centering/visual rules from `600–820px` to `600–1024px`, covering 834px and 1024px iPads without changing their two-column layout. `npm run build` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP measured both routes at 768×1024, 820×1180, 834×1194, and 1024×1366: card center offset within 0.23px; 1024×768 landscape retained desktop top at 148px and full-size visual. Short portrait kept top clearance and native page-scroll access; reduced motion remained normal flow; CTA focus outline, reverse, overflow and console errors checked. Physical tablets, Safari/Firefox, zoom and screen readers not checked.
+
+- 2026-12-11 iPad Pro 13 portrait correction: the previous `1024px` portrait cap missed `1032×1376`; Playwright measured a card center offset of −200.38px before correction. Extended the matching JavaScript/CSS portrait range to `600–1100px`. `npm run build` passed (0 errors, 0 warnings, 1 existing Astro hint). Afterward Playwright MCP measured center offset +0.12px (horizontal 0px) on `/` and `/en/` at 1032×1376; screenshots of both routes show card centered. 1376×1032 landscape retained desktop-sized visual and positioning; reduced motion, short viewport, reverse, focus, overflow and console errors checked. No physical iPad, Safari/Firefox, screen reader or zoom check.
+
+- 2026-12-12 wide-desktop About proportions: `src/styles/global.css` caps only the About card at `62rem` from `75rem` viewport width, rebalances heading and columns, and leaves tablet/mobile layouts and Hero–About JavaScript unchanged. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP on `/` and `/en/` at 1024×768, 1440×900, 1600×900, 768×1024, 1032×1376, and 390×844 in normal/reduced motion found wide card bounds 992×696/705px versus prior 1140×733/754px, no horizontal or inner scroll, and sticker-to-heading gap at least 7px wide/19px narrow. CTA stayed within card, showed 3px focus outline and was onscreen at sampled desktop/mobile sizes. Desktop reverse restored Hero access. A settled 1440×900 screenshot was inspected. Other browsers, physical devices, screen readers, and native zoom were not checked.
+
+- 2026-12-12 wide-desktop About height follow-up: kept temporary copy and the `62rem` card width; reduced only wide-desktop content top/bottom padding to `7.25rem`/`2.5rem`, heading to `clamp(2.9rem, 3.4vw, 3.15rem)`, and sticker to `clamp(3.3rem, 5.5vw, 4.75rem)`. All new sizing uses relative CSS units; no fixed height or internal scroll. `npm run build && git diff --check` passed (0 errors, 0 warnings, 1 existing Astro hint). Playwright MCP on `/` and `/en/` at 1440×900 and 1600×900 measured card heights 641.7/647.7 CSS px, down from 695.9/705.3, with at least 8.8 CSS px sticker-to-heading gap. Across 20 states (both routes, normal/reduced motion, plus 1024×768, 1032×1376, and 390×844), CTA stayed within card, no inner/horizontal overflow appeared, and smaller-size dimensions stayed unchanged. Navbar About click, forward/reverse, keyboard Tab focus with 3px CTA outline, and reduced-motion blue field passed. Screenshot inspected at 1600×900. Physical devices, other browsers, screen readers, and native zoom not checked.
 
 ## Known Verification Limits
 
@@ -203,15 +211,15 @@
 
 ## Open Decisions
 
-- Narrative refactor structure and bilingual copy are implemented as an initial DOM rework; greybox visual review is pending.
-- English is default at `/`; `/en/` is retained for compatibility; Indonesian moved to `/id/`.
+- Narrative refactor structure and English copy are implemented as an initial DOM rework; greybox visual review is pending.
+- English is default at `/`; `/en/` remains for compatibility; Indonesian route and toggle are removed.
 - Resolve current playful-retro direction versus handoff premium-stylized product direction.
-- Confirm vanilla Three.js only after greybox; do not add React Three Fiber without a concrete requirement.
+- The standalone About Three.js logo is implemented at the user's explicit request. Evaluate any separate transformation-story Three.js scene only after greybox; do not add React Three Fiber without a concrete requirement.
 - Final chapter ranges, scroll duration, hold periods, and mobile fallback remain provisional.
 - Final production domain needs confirmation; current config uses `https://mawken.com`.
 - Final contact method undecided: email, WhatsApp, booking link, or form.
 - Logo variants and exact logo usage need confirmation.
-- Font files, licenses, and internal family names need confirmation.
+- `src/assets/FontsFree-Net-ss1.ttf` is used as `Seventies` for the About sticker; font license and original internal family metadata still need confirmation.
 - Final Mawken photos and project assets need confirmation; current Unsplash files are temporary.
 - Provisional photographer credits in `_note/IMAGE_CREDITS.md` need browser confirmation before production.
 - Selected work content still needs real projects or data.
