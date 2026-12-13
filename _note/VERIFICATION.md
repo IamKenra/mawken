@@ -166,12 +166,124 @@ Existing two-phase transition remains intact:
 - Playwright MCP on `/` and `/en/` at 1440×900, 1032×1376, 768×1024, 390×844, normal and reduced motion: grid columns unchanged (`546px 294px`, `501.5px 370.68px`, one column at 768/390); visual border 0, radius 0, no background; internal scroll 0; overflow 0. Card height follows the shorter copy (992×559 at 1440). Normal-motion frames changed in all 8 states; reduced-motion frames stayed identical in all 8. Screenshots at 1440: flat logo on label, popped out at 3/4 with visible side thickness and readable MawKen on hover, flat again after pointer leave; reduced motion still frame with logo out; touch context (`hover: none`) popped out. WebGL-disabled page kept fallback visible without `has-webgl`. Forward/reverse with inert states and CTA focus (3px outline) passed on both routes; 0 console errors.
 - Limits: raster-traced contours are approximate; no physical devices, Safari/Firefox, GPU profiling, 200% zoom, or screen reader. `Pixe Space` has no local `@font-face`; browsers currently render the `Pixelify Sans` fallback.
 
+## About liquid edge and mirrored Services/Approach (2026-12-12)
+
+- `npm run build && git diff --check` passed after each step: 0 errors and 0 warnings.
+- Drip: the path bbox height measured 29, 64, and 98 when the edge was at 90%, 60%, and 30% of the viewport, and returned to 29 on reverse scroll. This held at 1440×900 (intro), 1032×1376 (intro), and 1440×600 (no intro). Under reduced motion it stayed at a static 66. The drip bottom stays above the Services eyebrow and title (922 < 943, 1321 < 1342, 652 < 673). Screenshots show a wavy edge with no straight line.
+- Layout: at 1440×900, the Services intro sits at x=150 and the Approach intro at x=872; both hold `top: 120` while cards scroll. Card columns are 626/626 at 1440 and 557/557 at 1032. At 1366×768 both intros stay sticky and fully visible (bottoms 396 and 489). At 768×1024 and 390×844 they are static and stacked. Approach DOM still starts with the intro. Inner scroll 0, overflow 0.
+- Regression on `/` and `/en/` at 1440×900, 1366×768, 1032×1376, and 768×1024, in normal and reduced motion: Hero–About forward and reverse plus inert states, the 3px About CTA focus outline, and unchanged About card and grid all passed. Fresh deep links to `#services` and `#approach` (loaded from `about:blank`) land with the title at 173/161/118 on both routes; before the corrected jump they drifted to 252–518. Same-document hash changes and nav clicks also land with the title visible. 0 console errors.
+- Not checked: physical devices, Safari/Firefox, screen reader, 200% zoom, mobile visual design (postponed).
+
 ## About sticker, font, vinyl ratio, pointer follow, and ornaments (2026-12-12)
 
 - `npm run build && git diff --check` passed after each step: 0 errors, 0 warnings, and the existing BaseLayout hint. Playwright `getComputedStyle`: sticker stroke `rgb(0, 0, 0)` at 7.6px when 1440 wide (previously 4.5px) and 3.52px at 390 (previously 3px), `textShadow: none`. `.about-cta` and Hero CTA share font family and weight 800. `#about` `backgroundImage: none`.
 - Vinyl diameter, measured as the widest dark span in element screenshots: 282/294 (96%) at 1440×900, 210/221 (95%) at 1032×1376, 293/306 (96%) at 390×844. No popped-logo blue reaches the slot edge in any of the three. Hovering top-left vs bottom-right turned the logo in opposite directions. Notes stayed inside the slot across three sampled frames; sparkles were hidden while the logo was flat.
 - Regression on `/` and `/en/` at 1440×900, 1032×1376, 768×1024, and 390×844, in normal and reduced motion: grid columns unchanged (`546px 294px`, `501.5px 370.68px`, `670.562px`, `306px`), internal scroll 0, overflow 0. Frames changed in 8/8 normal-motion states and stayed identical in 8/8 reduced-motion states. A touch context showed the logo popped without hover. With WebGL disabled, the fallback image was visible on both routes. Forward and reverse transitions, inert states, and the 3px CTA focus outline passed on both routes. 0 console or page errors.
 - Not checked: physical devices, Safari/Firefox, GPU profiling, screen reader, 200% zoom. The 390 element screenshot includes overlapping fixed mobile UI, which is unrelated to this change.
+
+## About–Services liquid flood and section stickers (2026-12-12)
+
+- `npm run build && git diff --check` passed after each step: 0 errors, 0 warnings.
+- Flood top / About card top while scrolling: 1440×900 1044→905→730→0 with the card fixed at 171; 1366×768 912→790→638→0 with the card fixed at 148; 1032×1376 1520→1318→1064→0 with the card fixed at 408. Reverse scroll reopened About and then Hero. Ten wheel frames per viewport showed no seam rows; a half-pixel blue line under the stage was fixed by rounding the stage height up. Under reduced motion, without intro (1440×600), and at 390×844 (card taller than the screen), the flood stayed `display: none` and the static drip measured 66 high.
+- Stickers: Seventies, `rgb(0, 0, 0)` stroke, and stroke/font size equal to `.about-sticker` (7.6px/76px at 1440, 6.6564px/66.564px at 1032); transform is rotate -9deg. h2 shadow is Sage and font size equals the About h2 (48.96px at 1440, 51.6px at 1032, 46.444px at 1366). With sticky `top: 8.5rem` the sticker clears the navbar and is not clipped (left 11 at 1032, previously -6). At 1366×768 intro bottoms are 344 and 437.
+- Regression on `/` and `/en/` at 1440×900, 1366×768, 1032×1376, and 768×1024, normal and reduced motion: Hero and About inert states correct forward and back (Hero and About both inert while flooded); About card and grid unchanged; CTA focus `solid 3px`; deep links and nav clicks to `#about`/`#services`/`#approach` left every h2 below the navbar, inside the viewport, and hit-testable (not covered by the flood); overflow 0; 0 console errors.
+- Not checked: Safari/Firefox, physical devices, perceived pacing of the second pinned hold.
+
+## About–Services anchor, Outcome removal, Contact and footer block (2026-12-12)
+
+- `npm run build && git diff --check` passed after each step: 0 errors, 0 warnings. `grep -rn -i outcome src` returns nothing; `#approach` is followed by `#contact`.
+- Anchor, mouse wheel: triggered at y 600/541/901 and landed with the Services h2 at 227/226/216 (1440×900, 1366×768, 1032×1376). Eight frames sampled during each anchor all held non-canvas pixels. A first run showed one entirely canvas frame because Services revealed late; the forward anchor now starts the Services reveal itself. A 10-step upward burst of 120px each from Services landed on About (y 405/346/619) with About visible and Hero inert; a second scroll up reached Hero. A programmatic scroll to the page bottom was first redirected to Services; anchors now react only to wheel, touch, and scroll keys.
+- Contact and footer at 1440×900 and 1032×1376: Contact `rgb(246, 230, 165)`, footer `rgb(57, 113, 184)`, footer columns share one top (239 and 819), wordmark Seventies with stroke 0px, glyph width 86% of the footer, wrapper bottom equals footer bottom and starts below the meta line (605 > 577; 1165 > 1144). Token contrast: ink on Butter about 9.4:1, white on primary about 4.97:1. Footer link focus is `solid 3px rgb(255, 255, 255)`. At 768×1024 the columns stack without overlap. Liquid edges animate in normal motion and are static under reduced motion.
+- Regression on `/` and `/en/` at 1440×900, 1366×768, 1032×1376, and 768×1024, normal and reduced motion (16 runs): Hero to About to Services and back with correct inert states; About card and grid unchanged; About CTA focus `solid 3px`; deep links, navbar clicks, and footer link clicks to `#about`/`#services`/`#approach`/`#contact` left every h2 below the navbar, inside the viewport, and hit-testable; overflow 0; 0 console errors.
+- Not checked: Safari/Firefox, physical trackpad momentum and touch devices, 390 mobile layout of the new footer, screen reader.
+
+## Contact ribbon marquee and seam (2026-12-12, latest)
+
+- `npm run build`: 0 errors, 0 warnings. `git diff --check` passes. `ribbon-x` no longer appears anywhere in `src`.
+- At 1440 with no scrolling, the ribbon text moves from translateX -81.2px to -128.1px within 1s. The computed font is `"Pixelify Sans", monospace`, and `document.fonts.check` confirms weight 700 is loaded. With reduced motion, the transform stays `none`.
+- Loop: the text is 3748px wide and one repeat is 468.49px. The -50% end point (-1874.15px) equals 4 repeats, so the last frame matches the first.
+- Seam: the straight `#contact` top edge stays inside the rotated ribbon band at both ends. Margins (left/right): 14.9/20.9px at 1440, 5/22px at 1032, 3.6/26.6px at 768, 10.2/23.8px at 390. Screenshots at 1440 and 390 show no wave peak and no visible line.
+- The footer wave is kept. Overflow 0, 0 console errors.
+- Known gap: there is no pause control (WCAG 2.2.2, Level A), by owner decision.
+
+## Snap glide easing and wave-free About landing (2026-12-12, later)
+
+- `npm run build`: 0 errors, 0 warnings. `git diff --check` passes. No `wheel` or `touch` listeners.
+- Gesture stopped at 30% of each zone, before and after:
+  - 1440 About to Services: native smooth scroll took 766ms with a 97px/frame peak; the glide takes 833ms with a 34px/frame peak.
+  - 1440 Hero to About: 367ms and 40px/frame before; 433ms and 14px/frame after.
+  - 1032: 483ms/20 and 1100ms/40. 768: 433ms/16 and 917ms/37.
+  - Frame p95 is 17.7ms or lower in every run.
+- Landings are exact. During the glide, the Services title and cards 1 to 3 only progress forward, and the title completes before card 1 starts.
+- A second gesture mid-glide is followed (1563 to 703, and it stays). Nav links to `#services` and `#approach` land `ok`. 0 errors.
+- Snapping up to About lands with the wave below the fold: wave top 900.0, 768.2, 1376.4, and 1024.6 against viewport heights 900, 768, 1376, and 1024. Before, the wave showed about 124px at 1440.
+- Accepted: the Services title and each card animate over 7 to 10 glide frames.
+
+## Scrollend section snap (2026-12-12, later)
+
+- `npm run build`: 0 errors, 0 warnings. `git diff --check` passes. No `wheel` or `touch` listeners, and no new `preventDefault`.
+- `Input.synthesizeScrollGesture` on `/` and `/en/` at 1440, 1366, 1032, and 768, both zones, stopping at 10/30/70/90% going down and up: all 16 combinations land exactly on Hero y0, About (h2 289/266/537/255), or Services (h2 227/226/216/119).
+- Scroll traces show only the snap reversal, after the gesture ends.
+- Holds, Approach, and Contact stay still for 1.5s.
+- Nav, footer, and deep links land `ok` with no extra snap.
+- Reduced motion: no snap.
+- Inert checks pass. Overflow 0, 0 console errors, 0 long tasks.
+- Frame p95: `/` 17.0 to 17.6ms; during a snap, 17.2 to 17.6ms. On `/en/` the regression trace measured 17.8 to 18.6ms on runs that crossed no snap zone. This was accepted as machine noise without an A/B check.
+- Not checked: Safari's non-`scrollend` fallback, physical trackpad and touch.
+
+## Services scroll-linked reveal and hold (2026-12-12, later)
+
+- `npm run build && git diff --check` pass.
+- Reveal under rAF sampling during `Input.synthesizeScrollGesture` at 1440×900 (143 frames down, 133 up) and 1032×1376 (196 down, 182 up):
+  - Nothing is visible before the cover is 70% up.
+  - The title reaches opacity 1 at 0.975 / 0.96, before card 1 starts at 1.001 / 1.009.
+  - Cards enter in order, and opacity and translate match the scroll formula with 0px error.
+  - All 6 cards are visible by the end of the hold, and scrolling up returns to an empty cover.
+  - `transition-duration` is 0s. 0 reversals, overflow 0.
+- `.services` holds at top 0 from y1710 to y2430 at 1440 (80svh). The h2 stays still for about 120svh including the `.services-intro` sticky.
+- Screenshot grids inspected at both widths.
+- `#services` landing at 1440, 1366, and 1032: nav and footer clicks, a fresh deep link, `#contact` to `#services`, and back/forward all land at h2 227/226/216. The title and cards 1–3 are at opacity 1 and translate 0, and focus moves to `#services`.
+- Regression on `/` and `/en/` at 1440, 1366, 1032, and 768, normal and reduced motion (32 split runs):
+  - Frame p95 17.5–17.7ms, 0 long tasks.
+  - Inert sweep, About card and grid, CTA 3px, Approach notes, ribbon, overflow 0, and 0 console errors all pass.
+  - Reduced motion is static, with the cards at 1/none.
+  - At 768, card 1 is offset x34.6 below the title mid-reveal.
+  - Deep, nav, and footer links pass, with one non-reproducing outlier: `/en/` 1440 reduced, footer `#approach` -130 once, then 227 in 3 retries.
+- Not checked: Safari/Firefox, physical trackpad and touch.
+
+## Native scroll and scroll-linked About reveal (2026-12-12, later)
+
+- Reported issue: scrolling from Hero through About to Services was not smooth.
+- Root cause 1: the section-stop wheel handler from the entry below. Chromium lets only the first wheel event of a trackpad/Magic Mouse gesture be cancelled (`Input.synthesizeScrollGesture`: 1 cancelable event, 56 uncancelable). `preventDefault` failed on the rest, and the clamping `scrollTo` fought the momentum. Scroll traces at 1440×900 repeated `270/296` about 35 times at the About stop, plus `1305/1330` and `245/270` at the other stops. The smooth `scrollTo` also replaced the finger's speed with a curve starting near zero (`767 792 793 797 805…`).
+- Root cause 2: the About reveal was time-based. The card ran a fixed `760ms` transition once scroll passed 25vh, and the wash lagged scroll through a `140ms` transition. Neither followed scroll speed.
+- No scroll library was involved. `package.json` is unchanged from `HEAD`, and lenis/locomotive/gsap were never in the repo.
+- Why the earlier checks passed: Playwright `mouse.wheel` sends separate cancelable events, so the stops looked perfect. Use `Input.synthesizeScrollGesture` (mouse) for scroll checks.
+- Fix: removed the stops (no wheel listener or `preventDefault` remains). The card and wash transforms are now computed from scrollY in the scroll handler, with no transitions. The scene grows to stage + `190svh`.
+- Results:
+  - `npm run build && git diff --check` pass.
+  - Gesture traces 0→+1400, 270→+1800, and 1305→-1800 have 0 reversals.
+  - Card and wash transforms match the scrollY formula in every frame (max error 0px over 72–130 frames); `transition-duration` is 0s.
+  - Card rests at 171/148/408 with the grid unchanged.
+  - About hold is 74/64/85svh before the cover top reaches the card bottom, and 60/48/76svh before the liquid edge does (1440/1366/1032).
+  - Sticker plays once. WebGL draws only while About is visible.
+  - Nav `#about` lands with the card live.
+  - 16-run regression on `/` and `/en/` (4 viewports, normal and reduced motion): frame p95 17.4–17.7ms, 0 long tasks, the inert sweep passes, nav and footer links pass, fresh-load deep links and the hash change and back/forward to `#about` pass, ribbon OK, overflow 0, 0 console errors.
+- Known edge case: re-entering the same `#about` URL while already on `/#about` fires no `hashchange`, so Chromium's native fragment jump lands under the cover (y 1721).
+- Not checked: Safari/Firefox, physical trackpad and touch.
+
+## Scroll-driven Services cover, section stops, and Contact ribbon (2026-12-12)
+
+Section stops below were removed in the entry above.
+
+
+- `npm run build && git diff --check` passed after each step: 0 errors, 0 warnings.
+- Cover, 45 wheel steps of 60px: About card holds at 171/148/408 (1440, 1366, 1032) while `.services-cover` rises; cover top reaches 0 as the stage unpins; Services h2 ends at 227/226/216. No frame was bare canvas (5×6 elementFromPoint grid). Scrolling up uncovers About. Reduced motion and 390×844 keep the static `.about-drip` (112 and 56 px).
+- Native scroll-snap trial (reverted): proximity pulled a single 150px wheel from Services back to Services, and a snap on About pulled 100px wheels back to About.
+- Stops, bursts of 15–30 wheel steps of 120px: Hero, then About (y 270/231/413/308 at 1440/1366/1032/768), then Services, Approach, and Contact tops at 0; going up the same in reverse, then Hero on the next burst. Three slow 100px notches inside Services move 300px freely. PageDown from Hero stops at About.
+- The first regression found a skipped About stop at 1366. A 516ms long task from the vinyl WebGL mount on the About stop delayed wheel events past the gesture gap (confirmed by removing the canvas). After the logo mount moved to idle and the gate switched to `event.timeStamp`, there were no long tasks during scroll, and three consecutive bursts stopped at About, Services, and Approach at every viewport.
+- Ribbon at 1440×900 and 1032×1376: background `rgb(57, 113, 184)`, rotated -2deg, white Seventies text, `aria-hidden`, `animation-name: none`. translateX is constant after a 1s pause and changes by 41–70px after a 200px scroll; reduced motion stays at 0. The ribbon crosses the Contact top and clears the last Approach card and the Start here sticker.
+- Regression on `/` and `/en/` at 1440×900, 1366×768, 1032×1376, and 768×1024, normal and reduced motion (16 fresh-context runs): inert sequence correct; About card and grid unchanged; CTA focus `solid 3px`; deep links, navbar clicks, and footer link clicks all land with headings visible; overflow 0; 0 console errors.
+- Not checked: Safari/Firefox, physical trackpad and touch momentum (the touch path clamps on scroll instead of cancelling input), screen reader.
 
 ## Visual inspection
 

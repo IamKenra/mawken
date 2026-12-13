@@ -8,6 +8,6 @@ All three files were downloaded from `images.unsplash.com` on 2026-11-01 and are
 | --- | --- | --- | --- | --- |
 | `src/assets/editorial/workspace-light.jpg` | `1524758631624-e2822e304c36` | `https://images.unsplash.com/photo-1524758631624-e2822e304c36` | Campaign Creators (`@campaign_creators`), indexed search result | Hero placeholder |
 | `src/assets/editorial/studio-meeting.jpg` | `1497366811353-6870744d04b2` | `https://images.unsplash.com/photo-1497366811353-6870744d04b2` | Nastuh Abootalebi (`@sunday_digital`), associated account found through indexed search | About placeholder |
-| `src/assets/editorial/studio-corridor.jpg` | `1497366754035-f200968a6e72` | `https://images.unsplash.com/photo-1497366754035-f200968a6e72` | Nastuh Abootalebi (`@sunday_digital`), indexed search result | Services placeholder |
+| `src/assets/editorial/studio-corridor.jpg` | `1497366754035-f200968a6e72` | `https://images.unsplash.com/photo-1497366754035-f200968a6e72` | Nastuh Abootalebi (`@sunday_digital`), indexed search result | Unused since 2026-12-12 (Services photo removed); file kept |
 
 Astro generates responsive WebP variants during build. Original JPEG files remain local so source IDs and replacements stay traceable.

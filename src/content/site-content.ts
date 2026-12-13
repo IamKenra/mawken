@@ -28,7 +28,7 @@ export const englishContent = {
     cta: 'Tell us about your product',
   },
   services: {
-    eyebrow: 'What Mawken builds',
+    eyebrow: 'Our Services',
     title: 'Connected services for a market launch.',
     items: [
       { title: 'Strategy and Positioning', label: '01', text: 'Clarify the audience, opportunity, promise, and position that give an idea a stronger place in the market.' },
@@ -40,7 +40,7 @@ export const englishContent = {
     ],
   },
   approach: {
-    eyebrow: 'How we move ideas forward',
+    eyebrow: 'Our Approach',
     title: 'Progress with a reason behind it.',
     text: 'The process stays flexible around the real problem, but every project needs enough structure to move from uncertainty to useful action.',
     itemsLabel: 'Mawken approach',
@@ -51,23 +51,18 @@ export const englishContent = {
       { title: 'Evolve', text: 'Learn from use and response, then improve what helps the brand move forward.' },
     ],
   },
-  outcome: {
-    eyebrow: 'The outcome',
-    title: 'Ready for market means more than looking finished.',
-    text: 'It means the idea has a position, the brand has a recognisable expression, and the systems around it help people choose, buy, and come back.',
-    cta: 'Talk through your next step',
-  },
   contact: {
     eyebrow: 'Start here',
+    ribbon: '#Contact Us Miaww',
     title: 'Bring us what you have. We will help shape what it can become.',
     text: 'Share the idea, product, or challenge in front of you. We can start with what is already real and find the next useful move.',
     cta: 'Write to Mawken',
     note: 'hello@mawken.com remains a placeholder until Mawken confirms its contact channel.',
   },
-  visual: {
-    serviceAlt: 'Modern studio corridor with glass partitions and a lounge area',
-  },
   footer: {
+    infoTitle: 'Information',
+    linksTitle: 'Helpful Links',
+    contactTitle: 'Contact',
     text: 'Strategy, identity, and systems moving in one direction.',
     backToTop: 'Back to top',
   },
