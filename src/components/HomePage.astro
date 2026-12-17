@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logoBlue from '../assets/logo_blue.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ApproachProduct from './ApproachProduct.astro';
 
 const { lang, content, alternates } = Astro.props;
 const heroParts = content.hero.title.split(/(brand to market|digital)/i);
@@ -85,7 +86,7 @@ type Item = {
             </div>
             <div class="about-visual" role="img" aria-label="Mawken logo in 3D on the label of a spinning vinyl record" data-motion="intro-about-item">
               <Image class="about-logo-fallback" src={logoBlue} alt="" width={600} height={400} loading="lazy" />
-              <canvas class="about-logo-canvas" aria-hidden="true" data-logo-src={logoBlue.src}></canvas>
+              <canvas class="about-logo-canvas" aria-hidden="true"></canvas>
             </div>
           </div>
         </section>
@@ -120,16 +121,21 @@ type Item = {
       <!-- Intro stays first in the DOM for reading order; above 820px it is placed in the right column. -->
       <div class="approach-intro min-[821px]:col-start-2 min-[821px]:row-start-1">
         <p class="section-sticker" data-motion="section-sticker">{content.approach.eyebrow}</p>
-        <h2 id="approach-title" class="section-title mb-5 max-w-[13ch] font-display text-[clamp(2.2rem,5vw,4.8rem)] leading-[1.05] tracking-[-0.04em]" data-motion="section-item">{content.approach.title}</h2>
-        <p data-motion="section-item">{content.approach.text}</p>
+        <h2 id="approach-title" class="section-title mb-5 max-w-[13ch] font-display text-[clamp(2.2rem,5vw,4.8rem)] leading-[1.05] tracking-[-0.04em]" data-motion="section-item">{content.approach.items[0].title}</h2>
+        <p data-motion="section-item">{content.approach.items[0].text}</p>
+        <p class="approach-concept" hidden>Website concept</p>
       </div>
-      <ol class="approach-list m-0 grid list-none min-[821px]:col-start-1 min-[821px]:row-start-1 gap-[18px] p-0" aria-label={content.approach.itemsLabel}>
-        {(content.approach.items as Item[]).map((item, index) => (
-          <li class="approach-note grid grid-cols-[62px_minmax(0,1fr)] gap-5 rounded-[22px] border-2 border-ink bg-paper p-[clamp(22px,4vw,38px)] shadow-offset-sm max-[560px]:grid-cols-1" data-motion="approach-note">
-            <span>{String(index + 1).padStart(2, '0')}</span><div><h3 class="mb-3 text-[clamp(1.45rem,2.5vw,2.15rem)] font-bold leading-tight">{item.title}</h3><p class="mb-0">{item.text}</p></div>
-          </li>
-        ))}
-      </ol>
+      <div class="approach-story min-[821px]:col-start-1 min-[821px]:row-start-1" data-steps={JSON.stringify(content.approach.items)}>
+        <ApproachProduct label={content.approach.itemsLabel} />
+        <ol class="approach-story-steps" aria-label="Mawken approach stages">
+          {(content.approach.items as Item[]).map((item, index) => (
+            <li class="approach-story-step" data-step={index}>
+              <span>{String(index + 1).padStart(2, '0')} / {item.label}</span>
+              <h3>{item.title}</h3><p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">

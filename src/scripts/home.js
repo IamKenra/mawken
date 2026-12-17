@@ -51,7 +51,6 @@ if (reduceMotion) {
   revealOnce('[data-motion="footer"]', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0)'] });
 
   let serviceCardsShown = false;
-  let approachNotesShown = false;
 
   inView('[data-motion="service-card"]', () => {
     if (serviceCardsShown) return;
@@ -59,12 +58,9 @@ if (reduceMotion) {
     animate('[data-motion="service-card"]', { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0)'] }, { duration: 0.5, delay: stagger(0.08), ease: 'easeOut' });
   }, { margin: '0px 0px -10% 0px' });
 
-  inView('[data-motion="approach-note"]', () => {
-    if (approachNotesShown) return;
-    approachNotesShown = true;
-    animate('[data-motion="approach-note"]', { opacity: [0, 1], transform: ['translateX(-18px)', 'translateX(0)'] }, { duration: 0.45, delay: stagger(0.07), ease: 'easeOut' });
-  }, { margin: '0px 0px -10% 0px' });
 }
+
+import('./approach.js').catch(() => { /* Semantic stages and CSS bottle remain available. */ });
 
 const logoCanvas = document.querySelector('.about-logo-canvas');
 if (logoCanvas) {

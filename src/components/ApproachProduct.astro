@@ -1,0 +1,12 @@
+---
+import poster from '../assets/supalove-product-story-poster.png';
+import videoUrl from '../assets/supalove_product_story.webm?url';
+const { label } = Astro.props;
+---
+<div class="approach-product" role="img" aria-label={label}>
+  <div class="approach-product-stage" aria-hidden="true" data-stage="0">
+    <img class="approach-product-poster" src={poster.src} width="960" height="960" alt="" />
+    <video class="approach-product-video" preload="none" playsinline muted aria-hidden="true"><source src={videoUrl} type="video/webm" /></video>
+  </div>
+  <p class="approach-product-caption">{label}</p>
+</div>

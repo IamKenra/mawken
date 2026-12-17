@@ -1,6 +1,6 @@
 # Mawken Website Refactor Backlog
 
-Status: initial narrative structure, English copy, and standalone About Three.js logo implemented; transformation-story greybox and scene not started.
+Status: English site and About Three.js logo retained; Approach uses supplied alpha WebM with scroll seek and poster fallback. Other browsers, physical devices and final publication approval remain open.
 
 Source of truth: `/Users/iam/mawken-website-handoff.md`, with current repository behavior documented in `_note/PROJECT_MEMORY.md`.
 
@@ -14,7 +14,7 @@ Refactor the single-page English site into one continuous transformation story: 
 - Do not add `Start a Project` navigation button.
 - Use `Services`, not `Capabilities`.
 - The standalone About logo uses vanilla Three.js at the user's request. Prototype a separate transformation-story scene only if greybox proves its pacing and performance. React Three Fiber is not justified without a React runtime.
-- Keep Three.js limited to visual product objects. Keep copy, navigation, services, approach, digital mockups, and contact content in semantic HTML/CSS.
+- Keep Three.js limited to the existing About logo. Keep copy, navigation, services, approach stages and contact content in semantic HTML/CSS; Approach video is decorative.
 - Use one normalized progress value (`0–1`) as the shared source for scene, chapter, copy, and background state.
 - Add reduced-motion, WebGL failure, and static-state fallbacks from the beginning.
 - Treat timeline ranges, final art direction, final copy, model, and mobile fallback as provisional until greybox review.
@@ -32,7 +32,7 @@ Refactor the single-page English site into one continuous transformation story: 
 ### 2. Greybox structure
 
 - [x] Refactor `src/components/HomePage.astro` into English-only semantic sections; the initial standalone transformation section was subsequently removed.
-- [ ] Add sticky story canvas placeholder and semantic chapter layers.
+- [x] Replace Approach-only canvas/CSS-bottle prototype with scroll-seeked video, transparent poster and four semantic process stages without changing section structure.
 - [ ] Preserve working anchors, keyboard navigation, focus behavior, and direct route URLs.
 - [ ] Validate desktop and mobile composition before production 3D work.
 
@@ -54,7 +54,7 @@ Refactor the single-page English site into one continuous transformation story: 
 ### 5. Resilience and accessibility
 
 - [ ] Add static fallback for WebGL initialization or asset failure.
-- [ ] Add reduced-motion static states that preserve the full story.
+- [x] Add reduced-motion/short/narrow/static Approach stages and transparent poster fallback that preserve the process text.
 - [ ] Keep normal scrolling; do not hijack wheel, touch, or keyboard input.
 - [ ] Verify contrast, focus, heading order, readable copy, and minimum `44px` interaction targets.
 
@@ -65,20 +65,36 @@ Refactor the single-page English site into one continuous transformation story: 
 - [ ] Optimize textures and geometry only after measuring real device behavior.
 - [ ] Test iPhone Safari, mid-range Android, slow network, reduced motion, and both English routes.
 
-### 7. Optional outputs
+### 7. Approach video candidate
 
-- [ ] Evaluate Remotion only as an offline companion for fallback and campaign outputs.
+- [x] Document SUPALOVE Remotion storyboard and transparent-background target in `_note/APPROACH_VIDEO.md`; this is planning, not website integration or approval of fabricated assets.
+- [x] Approve `src/assets/plain bottle.png` as opening example; it is intentionally a different bottle from `supalove.png`. Explain the general process from product without identity to a brand ready to be known through branding and digital marketing, not a physical bottle transformation or historical SUPALOVE case study.
+- [x] User approved isolating the visible logo from `src/assets/sticker bottle.jpeg` for concept animation; JPEG edges remain clipped, so do not invent missing artwork.
+- [ ] Define companion packaging and website references or approve their illustrative concepts; transparent logo/full label artwork still unavailable. User confirmed SUPALOVE is their product and approved its photo; do not re-request ownership proof. Clarify origin of separate plain-bottle image if needed for publication. Do not use rejected Blender model.
 - [ ] Confirm Remotion licensing before commercial embedding or automated rendering.
+- [ ] Prototype short alpha VP9 and reversible seek with approved visuals; review before full animation. Safari/Firefox and fallback remain open.
+- [x] Integrate the user-supplied 16 s WebM, final-frame transparent poster and honest HTML stage copy into `#approach`; remove Approach Three.js, retain About Three.js. Visual source fidelity is the supplied file, not a claim of published website work.
+- [ ] Verify alpha/seek in actual Firefox and WebKit/Safari and on physical devices before claiming cross-browser support; audit all-frame edge quality if the source video changes.
+
+- [ ] **Deferred: Approach Three.js + GLB alternative.** Explore rebuilding the four WebM scenes with separate GLBs for the plain and finished bottles, label/identity and website concept. Use the video as a visual reference, not as a source of 3D geometry. Keep reversible scroll, HTML stages, a static fallback and the separate About scene. Requires its own approval and mobile performance check; no 3D implementation in this change.
 
 ## Current risks
 
 - Development currently prioritizes desktop view. Mobile visual refinement is postponed; preserve page-scroll access and no horizontal overflow in the meantime. Existing mobile navbar/Hero crowding remains open.
-- Current site direction is playful 1960s retro with editorial photography; handoff direction is premium product scrollytelling. Greybox review must resolve this visual-direction change.
+- Current site direction remains playful 1960s retro. Approach-only product scene is an illustrative prototype; any premium cross-page story direction requires separate approval.
 - Final 3D quality and mobile performance are unknown until real assets and devices are tested.
 - Existing contact method, final copy, product-example framing, and asset hosting remain undecided.
 
 ## Progress log
 
+- 2026-12-17: Removed the yellow Approach frame and enlarged the product. The poster now stays hidden during video seeks. Both routes passed Chromium scroll and fallback checks; see `_note/VERIFICATION.md`.
+
+- 2026-12-17: Rebuilt only `Body` and `Lettering` in the About GLB from the full-resolution logo. File size fell from 4,169,248 to 1,963,856 bytes. Build and Chromium checks recorded in `_note/VERIFICATION.md`; no UI or animation changes.
+
+- 2026-12-17: Completed About-only GLB conversion. Replaced runtime contour tracing and geometry construction with a lazy, named-part GLB. Build, asset checks and Chromium interaction/fallback checks passed. Follow-ups listed separately in `anti-slop/audit-003-2026-12-17.md`; transformation-story tasks unchanged.
+
+- 2026-12-14: Integrated the latest supplied VP9 alpha video into the Approach yellow square: video/poster fill frame minus border, native scroll seeks four measured chapter intervals in both directions, copy and `Website concept` follow the HTML stage, and media/reduced-motion/mobile/short-screen states retain poster and all stages. Chromium production-build checks on `/` and `/en/` passed targeted viewport, scroll, keyboard, zoom, failure and fallback scenarios; Firefox/WebKit and physical hardware remain unverified. No source assets overwritten.
+- 2026-12-13: Replaced only the Approach list slot with a native-scroll illustrative almond-milk bottle; existing section grid, sticker and typography stay. Four right-column title/paragraph states follow Clarify, Build, Launch, Evolve; reduced motion and narrow/short layouts show semantic stage text and a CSS bottle. Playwright checked both routes across normal/reduced viewports; model/label are concept artwork, not official SUPALOVE packaging or client work. Source asset remains untouched; production artwork and device/browser checks remain open.
 - 2026-12-12: The Contact ribbon is now a continuous Pixelify Sans marquee. There is no pause control by owner decision, which leaves a WCAG 2.2.2 gap; reduced motion stops it. The Approach-to-Contact wave was removed so the straight seam sits under the ribbon.
 - 2026-12-12: The section snap now glides with an easeInOutSine curve (duration based on distance, no cap) instead of native smooth scroll. The peak on About to Services dropped from 97 to 34px/frame at 1440. Snapping up to About lands before the wave appears.
 - 2026-12-12: Added a snap after scrolling stops (`scrollend`) for the Hero to About and About to Services zones: past 20% going down commits to the next section, below 80% going up returns. No mid-gesture interception.

@@ -41,14 +41,12 @@ export const englishContent = {
   },
   approach: {
     eyebrow: 'Our Approach',
-    title: 'Progress with a reason behind it.',
-    text: 'The process stays flexible around the real problem, but every project needs enough structure to move from uncertainty to useful action.',
-    itemsLabel: 'Mawken approach',
+    itemsLabel: 'SUPALOVE product story — illustrative process and website concept, not a published site',
     items: [
-      { title: 'Clarify', text: 'Understand what exists, what is missing, and what the market needs to hear.' },
-      { title: 'Build', text: 'Turn the direction into a connected brand, experience, and set of usable tools.' },
-      { title: 'Launch', text: 'Put the work into the world with the materials and systems needed to make the first move.' },
-      { title: 'Evolve', text: 'Learn from use and response, then improve what helps the brand move forward.' },
+      { title: 'Clarify the product.', label: 'Clarify', text: 'Start with a product and ask what it needs to communicate. The plain bottle is an illustration, not an earlier SUPALOVE package.' },
+      { title: 'Build an identity.', label: 'Build', text: 'Explore a visual identity, then show how it could live on a finished product. These are two different bottles, not a physical makeover.' },
+      { title: 'Show it online.', label: 'Launch', text: 'Place the branded product in two website concepts. These screens illustrate a direction, not a published shop or campaign.' },
+      { title: 'Shape what comes next.', label: 'Evolve', text: 'From product to identity to digital presence, the next move starts with what you have. Tell us about your product.' },
     ],
   },
   contact: {
